@@ -3,15 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Preview V1 — Editorial Curated (portfolios.here) | Kailane Silva</title>
+  <title>Portfólio — Kailane Silva | Publicidade &amp; Social Media</title>
+  <meta name="description" content="Portfólio de Kailane Silva — Publicitária em formação e Analista de Mídias Sociais. Estratégia de conteúdo, automação com Claude, fotografia e edição de vídeos.">
   <link rel="stylesheet" href="/mockup/preview-shared.css">
   <style>
     body { background: var(--cream); color: var(--ink); }
     .wrap { max-inline-size: 1360px; margin-inline: auto; padding-inline: clamp(1rem, 2.6vw, 2.5rem); }
 
-    /* Header editorial estilo portfolios.here */
+    /* Header editorial sticky */
     .v1-nav {
-      background: rgba(74, 10, 5, 0.96);
+      position: sticky; inset-block-start: 0; z-index: 200;
+      padding-block-start: env(safe-area-inset-top, 0px);
+      background: rgba(74, 10, 5, 0.96); backdrop-filter: blur(12px);
       border-block-end: 1px solid rgba(223, 216, 178, 0.22);
       color: var(--cream);
     }
@@ -225,36 +228,51 @@
     .deck-btn { padding: 0.45rem 0.95rem; border-radius: 999px; border: 1px solid rgba(223,216,178,0.4); background: rgba(255,255,255,0.08); color: var(--star-cream); font-size: 0.8rem; font-weight: 700; }
     .deck-btn:hover { background: var(--champagne); color: var(--burgundy-bar); }
 
+    /* Seção Vídeos & CTA Final completos na V1 */
+    .v1-videos { background: var(--burgundy); color: var(--cream); padding-block: clamp(2.5rem, 4.5vw, 4rem); border-block-start: 1px solid rgba(223,216,178,0.2); }
+    .v1-videos-grid { display: grid; grid-template-columns: minmax(260px, 3.6fr) minmax(340px, 8.4fr); gap: 2.25rem; align-items: center; }
+    .v1-video-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-block-start: 1rem; }
+    .v1-video-pills span { padding: 0.3rem 0.72rem; border-radius: 999px; background: rgba(255,240,203,0.12); border: 1px solid rgba(255,240,203,0.35); font-size: 0.75rem; color: var(--star-cream); }
+    .v1-cta { background: var(--espresso); color: var(--cream); padding-block: clamp(2.75rem, 4.5vw, 4rem); border-block-start: 1px solid rgba(223,216,178,0.18); }
+    .v1-cta-grid { display: grid; grid-template-columns: minmax(240px, 4fr) minmax(320px, 8fr); gap: 3rem; align-items: center; }
+    .v1-cta-photo { position: relative; max-inline-size: 310px; margin-inline: auto; }
+    .v1-cta-photo img { inline-size: 100%; aspect-ratio: 2 / 3; object-fit: cover; border: 2px solid #323232; box-shadow: 0 20px 44px rgba(0,0,0,0.42); }
+    .v1-cta-star { position: absolute; inset-block-end: -1.5rem; inset-inline-start: -1.5rem; inline-size: 7rem; block-size: 7rem; pointer-events: none; }
+    .v1-btn-li { display: inline-flex; align-items: center; gap: 0.65rem; padding: 0.85rem 1.8rem; border-radius: 999px; background: var(--star-cream); color: var(--espresso); border: 2px solid #323232; font-weight: 700; margin-block-start: 1.25rem; }
+
     @media (max-width: 960px) {
-      .v1-about-grid, .v1-ai-band, .hub-panel.is-active, .v1-formacao-grid { grid-template-columns: 1fr; }
+      .v1-about-grid, .v1-ai-band, .hub-panel.is-active, .v1-formacao-grid, .v1-videos-grid, .v1-cta-grid { grid-template-columns: 1fr; }
       .gallery-grid { grid-template-columns: repeat(2, 1fr); }
       .curated-meta { grid-template-columns: 1fr; }
     }
+    @media (max-width: 780px) {
+      .nav-toggle { display: inline-flex; }
+      .v1-links {
+        position: fixed; inset-block-start: 3.9rem; inset-inline: 0;
+        background: rgba(54, 7, 4, 0.98); padding: 1.15rem 1.25rem;
+        border-block-end: 1px solid rgba(223,216,178,0.28);
+        flex-direction: column; align-items: stretch; gap: 0.55rem; display: none;
+      }
+      .v1-links.is-open { display: flex; }
+      .v1-links a { padding-block: 0.5rem; }
+      .v1-cta-pill { text-align: center; }
+    }
     @media (max-width: 640px) {
       .gallery-grid, .cert-list, .v1-ai-pills, .tri-media { grid-template-columns: 1fr; }
-      .v1-links { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="preview-switcher">
-    <span class="preview-switcher-badge">Preview Interativo · 4 Propostas 2026</span>
-    <div class="preview-switcher-links">
-      <a href="/mockup/v4-original-plus.html">00 · Original Melhorado</a>
-      <a href="/mockup/v1-curated.html" class="is-current">01 · Editorial Curated</a>
-      <a href="/mockup/v2-studio.html">02 · Studio Index</a>
-      <a href="/mockup/v3-vault.html">03 · Creative Vault</a>
-    </div>
-  </div>
-
   <header class="v1-nav">
     <div class="wrap v1-nav-inner">
       <a href="#inicio" class="v1-brand">Kailane Silva</a>
-      <nav class="v1-links">
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav"><span class="nav-toggle-label">Menu</span></button>
+      <nav id="primary-nav" class="v1-links" aria-label="Navegação principal">
         <a href="#sobre">Sobre &amp; IA</a>
-        <a href="#cases">Ecossistema &amp; Cases</a>
-        <a href="#formacao">Formação (08)</a>
-        <a href="https://www.linkedin.com/in/kailanesilva/" target="_blank" rel="noopener" class="v1-cta-pill">Vamos Conversar</a>
+        <a href="#cases">Cases</a>
+        <a href="#videos">Vídeos</a>
+        <a href="#formacao">Formação</a>
+        <a href="https://www.linkedin.com/in/kailanesilva/" target="_blank" rel="noopener noreferrer" class="v1-cta-pill">Vamos Conversar</a>
       </nav>
     </div>
   </header>
@@ -299,7 +317,7 @@
         </div>
       </div>
       <div>
-        <span class="kicker">VERSÃO 01 · EDITORIAL CURATED (INSPIRAÇÃO PORTFOLIOS.HERE)</span>
+        <span class="kicker">APRESENTAÇÃO · PUBLICIDADE &amp; SOCIAL MEDIA</span>
         <h2 class="v1-title-lockup"><span class="script">Sobre</span><span class="serif">MIM</span></h2>
         <p class="v1-lead">Eu gosto de transformar ideia em presença — unindo estratégia, estética e automação com IA.</p>
         <div class="v1-prose">
@@ -511,6 +529,38 @@
     </div>
   </section>
 
+  <!-- SEÇÃO EDIÇÃO DE VÍDEO (3 REELS 9:16 REAIS + CLAUDE) -->
+  <section id="videos" class="v1-videos">
+    <div class="wrap v1-videos-grid">
+      <div>
+        <span class="kicker kicker-light">AUDIOVISUAL · REELS 9:16 + CLAUDE</span>
+        <h2 class="cond-title">EDIÇÃO DE VÍDEO</h2>
+        <p class="script-sub">Frutuoso Advocacia</p>
+        <p style="margin-block-start:0.9rem;font-size:0.98rem;line-height:1.55;color:rgba(253,249,233,0.9);">Alguns dos Reels produzidos e editados para o escritório, combinando ritmo, narrativa jurídica acessível e <strong>edição de vídeo automatizada com Claude</strong>.</p>
+        <div class="v1-video-pills">
+          <span>Edição Automatizada · Claude</span>
+          <span>Ritmo &amp; Cortes</span>
+          <span>Legendas Dinâmicas</span>
+        </div>
+        <p class="mobile-swipe-hint" aria-hidden="true">Deslize para o lado para ver os 3 Reels →</p>
+      </div>
+      <div class="shared-phones-grid" role="region" aria-label="Vídeos Reels editados" tabindex="0">
+        <div class="shared-phone-frame">
+          <div class="shared-phone-screen"><video src="/assets/video/frutuoso-reel-1.mp4" poster="/assets/video/aa84a16258a171355bfcd4cb70c11618.jpg" playsinline loop preload="metadata" controls></video></div>
+          <svg class="shared-phone-bezel" viewBox="0 0 206.3 408.2" preserveAspectRatio="none" aria-hidden="true"><path d="m174.2 2h-142.1c-15.4 0-27.9 12.5-27.9 27.9v348.3c0 15.4 12.5 27.9 27.9 27.9h142.1c15.4 0 27.9-12.5 27.9-27.9v-348.3c0-15.4-12.5-27.9-27.9-27.9zm-47.3 12.8c1.4 0 2.5 1.1 2.5 2.5s-1.1 2.5-2.5 2.5-2.5-1.1-2.5-2.5 1.2-2.5 2.5-2.5zm-36.9 0.8h24c0.9 0 1.7 0.7 1.7 1.7s-0.8 1.7-1.7 1.7h-24c-0.9 0-1.7-0.7-1.7-1.7s0.8-1.7 1.7-1.7zm101.9 364.2c0 9.1-7.4 16.5-16.5 16.5h-144.3c-9.1 0-16.5-7.4-16.5-16.5v-351c0-9.1 7.4-16.5 16.5-16.5h21.5v4.5c0 5.1 4.2 9.3 9.3 9.3h82.7c5.1 0 9.3-4.2 9.3-9.3v-4.5h21.4c9.1 0 16.5 7.4 16.5 16.5v351z" fill="#000"/></svg>
+        </div>
+        <div class="shared-phone-frame">
+          <div class="shared-phone-screen"><video src="/assets/video/frutuoso-reel-2.mp4" poster="/assets/video/52f97021fe8ffe7f55d2dd256fc5b633.jpg" playsinline loop preload="metadata" controls></video></div>
+          <svg class="shared-phone-bezel" viewBox="0 0 206.3 408.2" preserveAspectRatio="none" aria-hidden="true"><path d="m174.2 2h-142.1c-15.4 0-27.9 12.5-27.9 27.9v348.3c0 15.4 12.5 27.9 27.9 27.9h142.1c15.4 0 27.9-12.5 27.9-27.9v-348.3c0-15.4-12.5-27.9-27.9-27.9zm-47.3 12.8c1.4 0 2.5 1.1 2.5 2.5s-1.1 2.5-2.5 2.5-2.5-1.1-2.5-2.5 1.2-2.5 2.5-2.5zm-36.9 0.8h24c0.9 0 1.7 0.7 1.7 1.7s-0.8 1.7-1.7 1.7h-24c-0.9 0-1.7-0.7-1.7-1.7s0.8-1.7 1.7-1.7zm101.9 364.2c0 9.1-7.4 16.5-16.5 16.5h-144.3c-9.1 0-16.5-7.4-16.5-16.5v-351c0-9.1 7.4-16.5 16.5-16.5h21.5v4.5c0 5.1 4.2 9.3 9.3 9.3h82.7c5.1 0 9.3-4.2 9.3-9.3v-4.5h21.4c9.1 0 16.5 7.4 16.5 16.5v351z" fill="#000"/></svg>
+        </div>
+        <div class="shared-phone-frame">
+          <div class="shared-phone-screen"><video src="/assets/video/frutuoso-reel-3.mp4" poster="/assets/video/f74b8c9aa330945c31b9cbb1f92e9709.jpg" playsinline loop preload="metadata" controls></video></div>
+          <svg class="shared-phone-bezel" viewBox="0 0 206.3 408.2" preserveAspectRatio="none" aria-hidden="true"><path d="m174.2 2h-142.1c-15.4 0-27.9 12.5-27.9 27.9v348.3c0 15.4 12.5 27.9 27.9 27.9h142.1c15.4 0 27.9-12.5 27.9-27.9v-348.3c0-15.4-12.5-27.9-27.9-27.9zm-47.3 12.8c1.4 0 2.5 1.1 2.5 2.5s-1.1 2.5-2.5 2.5-2.5-1.1-2.5-2.5 1.2-2.5 2.5-2.5zm-36.9 0.8h24c0.9 0 1.7 0.7 1.7 1.7s-0.8 1.7-1.7 1.7h-24c-0.9 0-1.7-0.7-1.7-1.7s0.8-1.7 1.7-1.7zm101.9 364.2c0 9.1-7.4 16.5-16.5 16.5h-144.3c-9.1 0-16.5-7.4-16.5-16.5v-351c0-9.1 7.4-16.5 16.5-16.5h21.5v4.5c0 5.1 4.2 9.3 9.3 9.3h82.7c5.1 0 9.3-4.2 9.3-9.3v-4.5h21.4c9.1 0 16.5 7.4 16.5 16.5v351z" fill="#000"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FORMAÇÃO COM NOVA FOTO + 8 CERTIFICADOS DO LINKEDIN -->
   <section id="formacao" class="v1-formacao">
     <div class="wrap v1-formacao-grid">
@@ -538,14 +588,37 @@
       </div>
 
       <div class="v1-portrait-card">
-        <img src="/assets/media/updates/kailane-formacao-2026.jpg" alt="Kailane Silva — Nova foto de Formação">
+        <img src="/assets/media/updates/kailane-formacao-2026.jpg" alt="Kailane Silva — Retrato Editorial">
         <div class="v1-portrait-tag">
-          <span><strong>Nova foto de Formação</strong></span>
-          <span>Atualizada 2026</span>
+          <span><strong>Publicidade &amp; Propaganda</strong> · UNINASSAU</span>
+          <span>Recife, PE</span>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- CTA FINAL + RODAPÉ -->
+  <section id="contato" class="v1-cta">
+    <div class="wrap v1-cta-grid">
+      <div class="v1-cta-photo">
+        <img src="/assets/media/slide1-bg-left-filming.jpg" alt="Bastidores de gravação com celular em tripé">
+        <svg class="v1-cta-star ambient-spin" viewBox="0 0 54 53" aria-hidden="true"><path d="M27,0L30.1,16.6L41.7,4.3L35.4,20L51.8,15.9L38,25.7L54,31.2L37.1,31.9L47.6,45.1L33,36.6L34.7,53.5L27,38.4L19.3,53.5L21,36.6L6.4,45.1L16.9,31.9L0,31.2L16,25.7L2.2,15.9L18.6,20L12.3,4.3L23.9,16.6Z" fill="#fff0cb" stroke="#323232" stroke-width="2"/></svg>
+      </div>
+      <div>
+        <span class="kicker kicker-light">CONTATO · NOVOS PROJETOS &amp; OPORTUNIDADES</span>
+        <h2 class="cond-title">VAMOS TIRAR ESSA<br>IDEIA DO PAPEL?</h2>
+        <p style="margin-block-start:1rem;max-inline-size:46ch;font-size:1.15rem;color:rgba(253,249,233,0.92);">Se você procura alguém para pensar estratégia, criar conteúdo, automatizar processos com Claude e transformar ideias em comunicação que faz sentido, vamos conversar.</p>
+        <a href="https://www.linkedin.com/in/kailanesilva/" target="_blank" rel="noopener noreferrer" class="v1-btn-li">linkedin.com/in/kailanesilva ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><span class="footer-script">Kailane Silva</span> · Publicidade e Propaganda &amp; Social Media</p>
+      <a href="#inicio" class="footer-top-link">Voltar ao topo ↑</a>
+    </div>
+  </footer>
 
   <!-- Frosted Lightbox com contador de deck -->
   <dialog id="frosted-deck" class="frosted-deck" closedby="any">
@@ -563,16 +636,8 @@
     </div>
   </dialog>
 
+  <script src="/mockup/preview-shared.js" defer></script>
   <script>
-    const heroFrame = document.getElementById('hero-canvas-frame');
-    const scaleHero = () => {
-      if (!heroFrame) return;
-      if (window.innerWidth <= 780) heroFrame.style.removeProperty('--hero-scale');
-      else heroFrame.style.setProperty('--hero-scale', String(heroFrame.clientWidth / 1920));
-    };
-    scaleHero();
-    window.addEventListener('resize', scaleHero);
-
     // Abas Ecossistema Frutuoso
     document.querySelectorAll('.hub-tab').forEach(btn => {
       btn.addEventListener('click', () => {

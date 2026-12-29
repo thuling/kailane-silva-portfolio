@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Preview V2 — Studio Index (directoryyy.com) | Kailane Silva</title>
+  <title>Portfólio — Kailane Silva | Publicidade &amp; Social Media</title>
+  <meta name="description" content="Portfólio de Kailane Silva — Publicitária em formação e Analista de Mídias Sociais. Estratégia de conteúdo, automação com Claude, fotografia e edição de vídeos.">
   <link rel="stylesheet" href="/mockup/preview-shared.css">
   <style>
     :root {
@@ -29,11 +30,15 @@
     body { background: var(--bg); color: var(--text-main); transition: background-color 0.35s ease, color 0.35s ease; }
     .wrap { max-inline-size: 1320px; margin-inline: auto; padding-inline: clamp(1rem, 2.8vw, 2.5rem); }
 
-    /* Top studio bar com Theme Toggle estilo directoryyy.com */
+    /* Top studio bar sticky com Theme Toggle */
     .v2-header {
+      position: sticky; inset-block-start: 0; z-index: 200;
+      padding-block-start: env(safe-area-inset-top, 0px);
       background: var(--surface); border-block-end: 1px solid var(--border);
     }
     .v2-header-inner { display: flex; justify-content: space-between; align-items: center; min-block-size: 3.9rem; gap: 1rem; }
+    .v2-nav-links { display: flex; align-items: center; gap: 1.2rem; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); }
+    .v2-nav-links a:hover { color: var(--text-main); }
     .v2-logo { font-family: var(--font-script); font-size: 2.15rem; color: var(--accent); line-height: 1; }
     .v2-actions { display: flex; align-items: center; gap: 0.75rem; }
     .theme-btn {
@@ -205,12 +210,23 @@
     dialog.v2-modal::backdrop { background: rgba(0,0,0,0.78); backdrop-filter: blur(6px); }
     dialog.v2-modal img { max-block-size: 68dvh; margin-inline: auto; border-radius: 0.6rem; }
 
+    /* Seção Vídeos + CTA Final integrados ao tema Obsidiana / Papel Creme */
+    .v2-videos { padding-block: clamp(2.25rem, 4vw, 3.75rem); border-block-start: 1px solid var(--border); }
+    .v2-videos-grid { display: grid; grid-template-columns: minmax(250px, 3.6fr) minmax(340px, 8.4fr); gap: 2rem; align-items: center; }
+    .v2-cta { padding-block: clamp(2.5rem, 4.5vw, 4rem); border-block-start: 1px solid var(--border); }
+    .v2-cta-grid { display: grid; grid-template-columns: minmax(220px, 3.8fr) minmax(320px, 8.2fr); gap: 2.75rem; align-items: center; }
+    .v2-cta-photo { position: relative; max-inline-size: 290px; margin-inline: auto; }
+    .v2-cta-photo img { inline-size: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 0.8rem; border: 1px solid var(--border); box-shadow: 0 20px 44px rgba(0,0,0,0.4); }
+    .v2-cta-star { position: absolute; inset-block-end: -1.4rem; inset-inline-start: -1.4rem; inline-size: 6.5rem; block-size: 6.5rem; pointer-events: none; }
+    .v2-cta-title { font-family: var(--font-cond); font-weight: 400; font-size: clamp(2.5rem, 4.5vw, 4.6rem); line-height: 0.95; color: var(--text-main); }
+
     @media (max-width: 960px) {
-      .index-layout, .bento-grid, .certs-band { grid-template-columns: 1fr; }
+      .index-layout, .bento-grid, .certs-band, .v2-videos-grid, .v2-cta-grid { grid-template-columns: 1fr; }
       .style-rail { position: static; flex-direction: row; flex-wrap: wrap; }
       .index-row { grid-template-columns: 1fr auto; }
       .row-desc { grid-column: 1 / -1; }
       .floating-preview { display: none; }
+      .v2-nav-links { display: none; }
     }
     @media (max-width: 640px) {
       .cert-grid-v2 { grid-template-columns: 1fr; }
@@ -219,22 +235,19 @@
   </style>
 </head>
 <body>
-  <div class="preview-switcher">
-    <span class="preview-switcher-badge">Preview Interativo · 4 Propostas 2026</span>
-    <div class="preview-switcher-links">
-      <a href="/mockup/v4-original-plus.html">00 · Original Melhorado</a>
-      <a href="/mockup/v1-curated.html">01 · Editorial Curated</a>
-      <a href="/mockup/v2-studio.html" class="is-current">02 · Studio Index</a>
-      <a href="/mockup/v3-vault.html">03 · Creative Vault</a>
-    </div>
-  </div>
-
   <header class="v2-header">
     <div class="wrap v2-header-inner">
       <a href="#inicio" class="v2-logo">Kailane Silva</a>
+      <nav class="v2-nav-links" aria-label="Navegação principal">
+        <a href="#manifesto">Sobre</a>
+        <a href="#index-cases">Cases</a>
+        <a href="#videos-v2">Vídeos</a>
+        <a href="#bento-ia">IA &amp; Formação</a>
+        <a href="#contato-v2">Contato</a>
+      </nav>
       <div class="v2-actions">
-        <button type="button" class="theme-btn" id="theme-toggle">☀ Alternar Papel Creme</button>
-        <a href="https://www.linkedin.com/in/kailanesilva/" target="_blank" rel="noopener" class="v2-hire">LinkedIn ↗</a>
+        <button type="button" class="theme-btn" id="theme-toggle">☀ Papel Creme</button>
+        <a href="https://www.linkedin.com/in/kailanesilva/" target="_blank" rel="noopener noreferrer" class="v2-hire">LinkedIn ↗</a>
       </div>
     </div>
   </header>
@@ -254,12 +267,24 @@
         <div class="hero-el hero-star-tr"><svg class="svg-full ambient-spin" viewBox="0 0 260.4 260.4"><path d="M130.17 0L146.5 69.24 195.26 17.44 174.78 85.57 242.91 65.09 191.1 113.85 260.35 130.17 191.1 146.5 242.91 195.26 174.78 174.78 195.26 242.91 146.5 191.1 130.17 260.35 113.85 191.1 65.09 242.91 85.57 174.78 17.44 195.26 69.24 146.5 0 130.17 69.24 113.85 17.44 65.09 85.57 85.57 65.09 17.44 113.85 69.24z" fill="#5c0c0b"/></svg></div>
       </div>
     </div>
+    <div class="marquee-bar">
+      <div class="marquee-track">
+        <div class="marquee-half">
+          <div class="marquee-group"><span>Frutuoso Advocacia · 149k Views</span><span class="marquee-sep">✦</span><span>LinkedIn · 3,3 mil</span><span class="marquee-sep">✦</span><span>@auditoriofrutuosorecife</span><span class="marquee-sep">✦</span><span>Automação com Claude</span><span class="marquee-sep">✦</span><span>Edição de Vídeo Automatizada</span><span class="marquee-sep">✦</span><span>Fotografia &amp; Cobertura</span><span class="marquee-sep">✦</span></div>
+          <div class="marquee-group"><span>Frutuoso Advocacia · 149k Views</span><span class="marquee-sep">✦</span><span>LinkedIn · 3,3 mil</span><span class="marquee-sep">✦</span><span>@auditoriofrutuosorecife</span><span class="marquee-sep">✦</span><span>Automação com Claude</span><span class="marquee-sep">✦</span><span>Edição de Vídeo Automatizada</span><span class="marquee-sep">✦</span><span>Fotografia &amp; Cobertura</span><span class="marquee-sep">✦</span></div>
+        </div>
+        <div class="marquee-half" aria-hidden="true">
+          <div class="marquee-group"><span>Frutuoso Advocacia · 149k Views</span><span class="marquee-sep">✦</span><span>LinkedIn · 3,3 mil</span><span class="marquee-sep">✦</span><span>@auditoriofrutuosorecife</span><span class="marquee-sep">✦</span><span>Automação com Claude</span><span class="marquee-sep">✦</span><span>Edição de Vídeo Automatizada</span><span class="marquee-sep">✦</span><span>Fotografia &amp; Cobertura</span><span class="marquee-sep">✦</span></div>
+          <div class="marquee-group"><span>Frutuoso Advocacia · 149k Views</span><span class="marquee-sep">✦</span><span>LinkedIn · 3,3 mil</span><span class="marquee-sep">✦</span><span>@auditoriofrutuosorecife</span><span class="marquee-sep">✦</span><span>Automação com Claude</span><span class="marquee-sep">✦</span><span>Edição de Vídeo Automatizada</span><span class="marquee-sep">✦</span><span>Fotografia &amp; Cobertura</span><span class="marquee-sep">✦</span></div>
+        </div>
+      </div>
+    </div>
   </section>
 
-  <!-- MANIFESTO CONTRASTE MISTO + BARALHO EM LEQUE (directoryyy.com!) -->
-  <section class="proof-deck-section">
+  <!-- MANIFESTO CONTRASTE MISTO + BARALHO EM LEQUE -->
+  <section id="manifesto" class="proof-deck-section">
     <div class="wrap">
-      <span class="kicker-pill">Versão 02 · Studio Index (Inspiração directoryyy.com)</span>
+      <span class="kicker-pill">Publicidade &amp; Social Media · Analista @ Frutuoso Advocacia</span>
       <p class="mixed-statement">
         Eu transformo ideias em <strong>presença digital real</strong> — combinando
         <a href="#index-cases" class="inline-pill">Social Media · 149k</a>,
@@ -368,6 +393,32 @@
     </div>
   </section>
 
+  <!-- EDIÇÃO DE VÍDEO — 3 REELS 9:16 -->
+  <section id="videos-v2" class="v2-videos">
+    <div class="wrap v2-videos-grid">
+      <div>
+        <span class="kicker-pill">Audiovisual · Reels 9:16 + Claude</span>
+        <h2 class="v2-cta-title">EDIÇÃO DE VÍDEO</h2>
+        <p style="margin-block-start:0.85rem;color:var(--text-dim);line-height:1.55;">Produção e edição de Reels para a <strong style="color:var(--text-main);">Frutuoso Advocacia</strong>, combinando ritmo, narrativa jurídica clara e <strong style="color:var(--text-main);">edição de vídeo automatizada com Claude</strong>.</p>
+        <p class="mobile-swipe-hint" aria-hidden="true" style="color:var(--accent);">Deslize para o lado para ver os 3 Reels →</p>
+      </div>
+      <div class="shared-phones-grid" role="region" aria-label="Vídeos Reels editados" tabindex="0">
+        <div class="shared-phone-frame">
+          <div class="shared-phone-screen"><video src="/assets/video/frutuoso-reel-1.mp4" poster="/assets/video/aa84a16258a171355bfcd4cb70c11618.jpg" playsinline loop preload="metadata" controls></video></div>
+          <svg class="shared-phone-bezel" viewBox="0 0 206.3 408.2" preserveAspectRatio="none" aria-hidden="true"><path d="m174.2 2h-142.1c-15.4 0-27.9 12.5-27.9 27.9v348.3c0 15.4 12.5 27.9 27.9 27.9h142.1c15.4 0 27.9-12.5 27.9-27.9v-348.3c0-15.4-12.5-27.9-27.9-27.9zm-47.3 12.8c1.4 0 2.5 1.1 2.5 2.5s-1.1 2.5-2.5 2.5-2.5-1.1-2.5-2.5 1.2-2.5 2.5-2.5zm-36.9 0.8h24c0.9 0 1.7 0.7 1.7 1.7s-0.8 1.7-1.7 1.7h-24c-0.9 0-1.7-0.7-1.7-1.7s0.8-1.7 1.7-1.7zm101.9 364.2c0 9.1-7.4 16.5-16.5 16.5h-144.3c-9.1 0-16.5-7.4-16.5-16.5v-351c0-9.1 7.4-16.5 16.5-16.5h21.5v4.5c0 5.1 4.2 9.3 9.3 9.3h82.7c5.1 0 9.3-4.2 9.3-9.3v-4.5h21.4c9.1 0 16.5 7.4 16.5 16.5v351z" fill="#000"/></svg>
+        </div>
+        <div class="shared-phone-frame">
+          <div class="shared-phone-screen"><video src="/assets/video/frutuoso-reel-2.mp4" poster="/assets/video/52f97021fe8ffe7f55d2dd256fc5b633.jpg" playsinline loop preload="metadata" controls></video></div>
+          <svg class="shared-phone-bezel" viewBox="0 0 206.3 408.2" preserveAspectRatio="none" aria-hidden="true"><path d="m174.2 2h-142.1c-15.4 0-27.9 12.5-27.9 27.9v348.3c0 15.4 12.5 27.9 27.9 27.9h142.1c15.4 0 27.9-12.5 27.9-27.9v-348.3c0-15.4-12.5-27.9-27.9-27.9zm-47.3 12.8c1.4 0 2.5 1.1 2.5 2.5s-1.1 2.5-2.5 2.5-2.5-1.1-2.5-2.5 1.2-2.5 2.5-2.5zm-36.9 0.8h24c0.9 0 1.7 0.7 1.7 1.7s-0.8 1.7-1.7 1.7h-24c-0.9 0-1.7-0.7-1.7-1.7s0.8-1.7 1.7-1.7zm101.9 364.2c0 9.1-7.4 16.5-16.5 16.5h-144.3c-9.1 0-16.5-7.4-16.5-16.5v-351c0-9.1 7.4-16.5 16.5-16.5h21.5v4.5c0 5.1 4.2 9.3 9.3 9.3h82.7c5.1 0 9.3-4.2 9.3-9.3v-4.5h21.4c9.1 0 16.5 7.4 16.5 16.5v351z" fill="#000"/></svg>
+        </div>
+        <div class="shared-phone-frame">
+          <div class="shared-phone-screen"><video src="/assets/video/frutuoso-reel-3.mp4" poster="/assets/video/f74b8c9aa330945c31b9cbb1f92e9709.jpg" playsinline loop preload="metadata" controls></video></div>
+          <svg class="shared-phone-bezel" viewBox="0 0 206.3 408.2" preserveAspectRatio="none" aria-hidden="true"><path d="m174.2 2h-142.1c-15.4 0-27.9 12.5-27.9 27.9v348.3c0 15.4 12.5 27.9 27.9 27.9h142.1c15.4 0 27.9-12.5 27.9-27.9v-348.3c0-15.4-12.5-27.9-27.9-27.9zm-47.3 12.8c1.4 0 2.5 1.1 2.5 2.5s-1.1 2.5-2.5 2.5-2.5-1.1-2.5-2.5 1.2-2.5 2.5-2.5zm-36.9 0.8h24c0.9 0 1.7 0.7 1.7 1.7s-0.8 1.7-1.7 1.7h-24c-0.9 0-1.7-0.7-1.7-1.7s0.8-1.7 1.7-1.7zm101.9 364.2c0 9.1-7.4 16.5-16.5 16.5h-144.3c-9.1 0-16.5-7.4-16.5-16.5v-351c0-9.1 7.4-16.5 16.5-16.5h21.5v4.5c0 5.1 4.2 9.3 9.3 9.3h82.7c5.1 0 9.3-4.2 9.3-9.3v-4.5h21.4c9.1 0 16.5 7.4 16.5 16.5v351z" fill="#000"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- BENTO: AUTOMAÇÃO IA + NOVAS FOTOS + FORMAÇÃO COM NOVA FOTO E 8 CERTIFICADOS -->
   <section id="bento-ia" class="studio-bento">
     <div class="wrap">
@@ -413,14 +464,30 @@
     </div>
   </section>
 
+  <!-- CTA FINAL -->
+  <section id="contato-v2" class="v2-cta">
+    <div class="wrap v2-cta-grid">
+      <div class="v2-cta-photo">
+        <img src="/assets/media/kailane-sobre-portrait.jpg" alt="Kailane Silva sorrindo">
+        <svg class="v2-cta-star ambient-spin" viewBox="0 0 54 53" aria-hidden="true"><path d="M27,0L30.1,16.6L41.7,4.3L35.4,20L51.8,15.9L38,25.7L54,31.2L37.1,31.9L47.6,45.1L33,36.6L34.7,53.5L27,38.4L19.3,53.5L21,36.6L6.4,45.1L16.9,31.9L0,31.2L16,25.7L2.2,15.9L18.6,20L12.3,4.3L23.9,16.6Z" fill="#fff0cb" stroke="#323232" stroke-width="2"/></svg>
+      </div>
+      <div>
+        <span class="kicker-pill">Contato · Novos Projetos &amp; Oportunidades</span>
+        <h2 class="v2-cta-title">VAMOS TIRAR ESSA<br>IDEIA DO PAPEL?</h2>
+        <p style="margin-block:1rem 1.35rem;max-inline-size:48ch;font-size:1.1rem;color:var(--text-dim);line-height:1.5;">Se você procura alguém para pensar estratégia, criar conteúdo, automatizar processos e edição de vídeo com Claude e transformar ideias em comunicação que faz sentido, vamos conversar.</p>
+        <a href="https://www.linkedin.com/in/kailanesilva/" target="_blank" rel="noopener noreferrer" class="v2-hire" style="padding:0.75rem 1.65rem;font-size:0.9rem;">linkedin.com/in/kailanesilva ↗</a>
+      </div>
+    </div>
+  </section>
+
   <footer class="studio-footer">
     <div class="wrap footer-flex">
       <div class="live-clock"><span class="live-dot"></span><span>Recife, PE · <strong id="recife-time">--:--</strong> BRT · Analista @ Frutuoso</span></div>
-      <a href="https://www.linkedin.com/in/kailanesilva/" target="_blank" rel="noopener" class="v2-hire">linkedin.com/in/kailanesilva ↗</a>
+      <a href="#inicio" class="footer-top-link" style="color:var(--accent);">Voltar ao topo ↑</a>
     </div>
   </footer>
 
-  <button type="button" class="surprise-pill" id="surprise-btn">✦ Surpreenda-me (Case Aleatório)</button>
+  <button type="button" class="surprise-pill" id="surprise-btn">✦ Case Aleatório</button>
 
   <figure class="floating-preview" id="floating-preview">
     <img id="fp-img" src="/assets/media/updates/frutuoso-feed-2026.jpg" alt="">
@@ -435,19 +502,13 @@
     <img id="v2-modal-img" src="/assets/media/updates/frutuoso-feed-2026.jpg" alt="">
   </dialog>
 
+  <script src="/mockup/preview-shared.js" defer></script>
   <script>
-    const heroFrame = document.getElementById('hero-canvas-frame');
-    const scaleHero = () => {
-      if (window.innerWidth <= 780) heroFrame.style.removeProperty('--hero-scale');
-      else heroFrame.style.setProperty('--hero-scale', String(heroFrame.clientWidth / 1920));
-    };
-    scaleHero(); window.addEventListener('resize', scaleHero);
-
     // Toggle Tema Escuro / Papel Creme
     const themeBtn = document.getElementById('theme-toggle');
     themeBtn.addEventListener('click', () => {
       const light = document.body.classList.toggle('theme-paper');
-      themeBtn.textContent = light ? '☾ Voltar ao Obsidiana' : '☀ Alternar Papel Creme';
+      themeBtn.textContent = light ? '☾ Obsidiana' : '☀ Papel Creme';
     });
 
     // Relógio ao vivo de Recife

@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Preview V3 — Creative Vault (designeer.xyz) | Kailane Silva</title>
+  <title>Portfólio — Kailane Silva | Publicidade &amp; Social Media</title>
+  <meta name="description" content="Portfólio de Kailane Silva — Publicitária em formação e Analista de Mídias Sociais. Estratégia de conteúdo, automação com Claude, fotografia e edição de vídeos.">
   <link rel="stylesheet" href="/mockup/preview-shared.css">
   <style>
     body { background: #100c0b; color: #f6f2eb; }
     .wrap { max-inline-size: 1420px; margin-inline: auto; padding-inline: clamp(1rem, 2.2vw, 2rem); }
 
-    /* App-Shell Topbar (inspiração designeer.xyz) */
+    /* App-Shell Topbar sticky */
     .v3-bar {
-      background: #171211; border-block-end: 1px solid rgba(255, 255, 255, 0.08);
-      padding-block: 0.65rem;
+      position: sticky; inset-block-start: 0; z-index: 200;
+      padding-block: max(0.65rem, env(safe-area-inset-top, 0px)) 0.65rem;
+      background: rgba(23, 18, 17, 0.96); backdrop-filter: blur(12px);
+      border-block-end: 1px solid rgba(255, 255, 255, 0.08);
     }
     .v3-bar-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.85rem; }
     .v3-brand { display: inline-flex; align-items: center; gap: 0.65rem; }
@@ -148,27 +151,29 @@
     .vcr { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; padding: 0.52rem 0.7rem; border-radius: 0.5rem; background: rgba(255,255,255,0.035); font-size: 0.82rem; }
     .vcr span { color: var(--champagne); font-family: monospace; font-size: 0.74rem; white-space: nowrap; }
 
+    .v3-about-band {
+      margin-block-end: 1.5rem; background: #181211; border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 1rem; padding: 1.35rem; display: grid; grid-template-columns: 110px 1fr auto; gap: 1.25rem; align-items: center;
+    }
+    .v3-about-band img { inline-size: 110px; block-size: 130px; border-radius: 0.75rem; object-fit: cover; object-position: center 15%; border: 1px solid rgba(223,216,178,0.35); }
+    .v3-videos-box { margin-block-start: 1.75rem; background: #181211; border: 1px solid rgba(223,216,178,0.18); border-radius: 1rem; padding: 1.5rem; }
+    .v3-cta-box {
+      margin-block-start: 1.75rem; background: linear-gradient(135deg, #2d120d, #5c0c0b);
+      border: 1px solid rgba(223,216,178,0.28); border-radius: 1rem; padding: clamp(1.5rem, 3.5vw, 2.75rem);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem;
+    }
+
     @media (max-width: 1080px) {
       .vault-shell { grid-template-columns: 240px 1fr; }
       .vault-spec-pane { grid-column: 1 / -1; border-inline-end: 0; border-block-start: 1px solid rgba(255,255,255,0.08); }
     }
     @media (max-width: 820px) {
-      .vault-shell, .pipeline-steps, .bottom-split { grid-template-columns: 1fr; }
+      .vault-shell, .pipeline-steps, .bottom-split, .v3-about-band { grid-template-columns: 1fr; }
       .vault-list-pane { border-inline-end: 0; border-block-end: 1px solid rgba(255,255,255,0.08); }
     }
   </style>
 </head>
 <body>
-  <div class="preview-switcher">
-    <span class="preview-switcher-badge">Preview Interativo · 4 Propostas 2026</span>
-    <div class="preview-switcher-links">
-      <a href="/mockup/v4-original-plus.html">00 · Original Melhorado</a>
-      <a href="/mockup/v1-curated.html">01 · Editorial Curated</a>
-      <a href="/mockup/v2-studio.html">02 · Studio Index</a>
-      <a href="/mockup/v3-vault.html" class="is-current">03 · Creative Vault</a>
-    </div>
-  </div>
-
   <section id="inicio">
     <div class="hero-canvas-frame" id="hero-canvas-frame">
       <div class="hero-canvas">
@@ -184,18 +189,30 @@
         <div class="hero-el hero-star-tr"><svg class="svg-full ambient-spin" viewBox="0 0 260.4 260.4"><path d="M130.17 0L146.5 69.24 195.26 17.44 174.78 85.57 242.91 65.09 191.1 113.85 260.35 130.17 191.1 146.5 242.91 195.26 174.78 174.78 195.26 242.91 146.5 191.1 130.17 260.35 113.85 191.1 65.09 242.91 85.57 174.78 17.44 195.26 69.24 146.5 0 130.17 69.24 113.85 17.44 65.09 85.57 85.57 65.09 17.44 113.85 69.24z" fill="#5c0c0b"/></svg></div>
       </div>
     </div>
-  </section>
-
-  <!-- Barra Utilitária estilo designeer.xyz (Categorias + Filtro por Paleta de Cores!) -->
-  <div class="v3-bar">
-    <div class="wrap v3-bar-inner">
-      <div class="v3-brand">
-        <span class="v3-mono">K</span>
-        <div>
-          <strong style="display:block;font-size:0.86rem;">Creative Vault · Versão 03</strong>
-          <small style="font-size:0.72rem;color:var(--champagne);">Inspiração designeer.xyz · Split-View + Modo Teatro</small>
+    <div class="marquee-bar">
+      <div class="marquee-track">
+        <div class="marquee-half">
+          <div class="marquee-group"><span>Frutuoso Advocacia · 149k Views</span><span class="marquee-sep">✦</span><span>LinkedIn · 3,3 mil</span><span class="marquee-sep">✦</span><span>@auditoriofrutuosorecife</span><span class="marquee-sep">✦</span><span>Automação com Claude</span><span class="marquee-sep">✦</span><span>Edição de Vídeo Automatizada</span><span class="marquee-sep">✦</span><span>Fotografia &amp; Cobertura</span><span class="marquee-sep">✦</span></div>
+          <div class="marquee-group"><span>Frutuoso Advocacia · 149k Views</span><span class="marquee-sep">✦</span><span>LinkedIn · 3,3 mil</span><span class="marquee-sep">✦</span><span>@auditoriofrutuosorecife</span><span class="marquee-sep">✦</span><span>Automação com Claude</span><span class="marquee-sep">✦</span><span>Edição de Vídeo Automatizada</span><span class="marquee-sep">✦</span><span>Fotografia &amp; Cobertura</span><span class="marquee-sep">✦</span></div>
+        </div>
+        <div class="marquee-half" aria-hidden="true">
+          <div class="marquee-group"><span>Frutuoso Advocacia · 149k Views</span><span class="marquee-sep">✦</span><span>LinkedIn · 3,3 mil</span><span class="marquee-sep">✦</span><span>@auditoriofrutuosorecife</span><span class="marquee-sep">✦</span><span>Automação com Claude</span><span class="marquee-sep">✦</span><span>Edição de Vídeo Automatizada</span><span class="marquee-sep">✦</span><span>Fotografia &amp; Cobertura</span><span class="marquee-sep">✦</span></div>
+          <div class="marquee-group"><span>Frutuoso Advocacia · 149k Views</span><span class="marquee-sep">✦</span><span>LinkedIn · 3,3 mil</span><span class="marquee-sep">✦</span><span>@auditoriofrutuosorecife</span><span class="marquee-sep">✦</span><span>Automação com Claude</span><span class="marquee-sep">✦</span><span>Edição de Vídeo Automatizada</span><span class="marquee-sep">✦</span><span>Fotografia &amp; Cobertura</span><span class="marquee-sep">✦</span></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Barra Utilitária Sticky (Categorias + Filtro por Paleta de Cores) -->
+  <div class="v3-bar">
+    <div class="wrap v3-bar-inner">
+      <a href="#inicio" class="v3-brand">
+        <span class="v3-mono">K</span>
+        <div>
+          <strong style="display:block;font-size:0.88rem;">Kailane Silva</strong>
+          <small style="font-size:0.72rem;color:var(--champagne);">Publicidade &amp; Social Media · Analista @ Frutuoso</small>
+        </div>
+      </a>
       <div class="v3-chips">
         <button type="button" class="v3-chip is-active" data-vcat="all">Todos</button>
         <button type="button" class="v3-chip" data-vcat="frutuoso">Frutuoso</button>
@@ -212,9 +229,19 @@
     </div>
   </div>
 
-  <!-- 3-PANE CREATIVE VAULT (Lista + Ficha Tabular + Palco Modo Teatro) -->
+  <!-- 3-PANE CREATIVE VAULT + SOBRE MIM -->
   <section class="vault-section">
     <div class="wrap">
+      <div class="v3-about-band">
+        <img src="/assets/media/kailane-sobre-portrait.jpg" alt="Kailane Silva sorrindo">
+        <div>
+          <span class="spec-badge">Sobre Mim · Recife, PE</span>
+          <h2 style="font-family:var(--font-cond);font-weight:400;font-size:clamp(1.7rem,2.6vw,2.4rem);margin-block:0.35rem 0.25rem;">EU GOSTO DE TRANSFORMAR IDEIA EM PRESENÇA</h2>
+          <p style="font-size:0.9rem;color:rgba(246,242,235,0.82);max-inline-size:66ch;line-height:1.5;">Publicitária em formação (UNINASSAU) e Analista de Mídias Sociais na Frutuoso Advocacia. Atuo desde 2020 unindo estratégia, fotografia, produção audiovisual e <strong>automação do fluxo de trabalho e da edição de vídeo com Claude</strong>.</p>
+        </div>
+        <a href="https://www.linkedin.com/in/kailanesilva/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="white-space:nowrap;">Vamos Conversar ↗</a>
+      </div>
+
       <div class="vault-shell">
         <aside class="vault-list-pane" id="vault-list">
           <div class="pane-head">Cases &amp; Frentes (07)</div>
@@ -301,9 +328,9 @@
 
         <div class="vault-certs">
           <div class="vault-cert-head">
-            <img src="/assets/media/updates/kailane-formacao-2026.jpg" alt="Kailane Silva — Nova foto de Formação">
+            <img src="/assets/media/updates/kailane-formacao-2026.jpg" alt="Kailane Silva — Retrato Editorial">
             <div>
-              <span class="spec-badge">LinkedIn Atualizado · 2026</span>
+              <span class="spec-badge">Qualificação &amp; Especializações</span>
               <h3 style="font-family:var(--font-cond);font-size:1.95rem;font-weight:400;margin-block-start:0.35rem;">FORMAÇÃO &amp; 8 CERTIFICADOS</h3>
               <p style="font-size:0.8rem;color:rgba(246,242,235,0.72);">UNINASSAU · Publicidade e Propaganda (2025–2028) · Wizard Inglês</p>
             </div>
@@ -318,16 +345,54 @@
           </div>
         </div>
       </div>
+
+      <!-- Edição de Vídeo (3 Reels 9:16) -->
+      <div class="v3-videos-box">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1rem;margin-block-end:1.35rem;">
+          <div>
+            <span class="spec-badge">Audiovisual · Reels 9:16 + Claude</span>
+            <h2 style="font-family:var(--font-cond);font-size:clamp(2rem,3vw,3rem);font-weight:400;margin-block-start:0.35rem;">EDIÇÃO DE VÍDEO · FRUTUOSO ADVOCACIA</h2>
+          </div>
+          <p style="font-size:0.86rem;color:rgba(246,242,235,0.75);max-inline-size:44ch;">Reels produzidos e editados com foco em ritmo, narrativa jurídica acessível e automação na edição de vídeo com Claude.</p>
+        </div>
+        <p class="mobile-swipe-hint" aria-hidden="true">Deslize para o lado para ver os 3 Reels →</p>
+        <div class="shared-phones-grid" role="region" aria-label="Vídeos Reels editados" tabindex="0">
+          <div class="shared-phone-frame">
+            <div class="shared-phone-screen"><video src="/assets/video/frutuoso-reel-1.mp4" poster="/assets/video/aa84a16258a171355bfcd4cb70c11618.jpg" playsinline loop preload="metadata" controls></video></div>
+            <svg class="shared-phone-bezel" viewBox="0 0 206.3 408.2" preserveAspectRatio="none" aria-hidden="true"><path d="m174.2 2h-142.1c-15.4 0-27.9 12.5-27.9 27.9v348.3c0 15.4 12.5 27.9 27.9 27.9h142.1c15.4 0 27.9-12.5 27.9-27.9v-348.3c0-15.4-12.5-27.9-27.9-27.9zm-47.3 12.8c1.4 0 2.5 1.1 2.5 2.5s-1.1 2.5-2.5 2.5-2.5-1.1-2.5-2.5 1.2-2.5 2.5-2.5zm-36.9 0.8h24c0.9 0 1.7 0.7 1.7 1.7s-0.8 1.7-1.7 1.7h-24c-0.9 0-1.7-0.7-1.7-1.7s0.8-1.7 1.7-1.7zm101.9 364.2c0 9.1-7.4 16.5-16.5 16.5h-144.3c-9.1 0-16.5-7.4-16.5-16.5v-351c0-9.1 7.4-16.5 16.5-16.5h21.5v4.5c0 5.1 4.2 9.3 9.3 9.3h82.7c5.1 0 9.3-4.2 9.3-9.3v-4.5h21.4c9.1 0 16.5 7.4 16.5 16.5v351z" fill="#000"/></svg>
+          </div>
+          <div class="shared-phone-frame">
+            <div class="shared-phone-screen"><video src="/assets/video/frutuoso-reel-2.mp4" poster="/assets/video/52f97021fe8ffe7f55d2dd256fc5b633.jpg" playsinline loop preload="metadata" controls></video></div>
+            <svg class="shared-phone-bezel" viewBox="0 0 206.3 408.2" preserveAspectRatio="none" aria-hidden="true"><path d="m174.2 2h-142.1c-15.4 0-27.9 12.5-27.9 27.9v348.3c0 15.4 12.5 27.9 27.9 27.9h142.1c15.4 0 27.9-12.5 27.9-27.9v-348.3c0-15.4-12.5-27.9-27.9-27.9zm-47.3 12.8c1.4 0 2.5 1.1 2.5 2.5s-1.1 2.5-2.5 2.5-2.5-1.1-2.5-2.5 1.2-2.5 2.5-2.5zm-36.9 0.8h24c0.9 0 1.7 0.7 1.7 1.7s-0.8 1.7-1.7 1.7h-24c-0.9 0-1.7-0.7-1.7-1.7s0.8-1.7 1.7-1.7zm101.9 364.2c0 9.1-7.4 16.5-16.5 16.5h-144.3c-9.1 0-16.5-7.4-16.5-16.5v-351c0-9.1 7.4-16.5 16.5-16.5h21.5v4.5c0 5.1 4.2 9.3 9.3 9.3h82.7c5.1 0 9.3-4.2 9.3-9.3v-4.5h21.4c9.1 0 16.5 7.4 16.5 16.5v351z" fill="#000"/></svg>
+          </div>
+          <div class="shared-phone-frame">
+            <div class="shared-phone-screen"><video src="/assets/video/frutuoso-reel-3.mp4" poster="/assets/video/f74b8c9aa330945c31b9cbb1f92e9709.jpg" playsinline loop preload="metadata" controls></video></div>
+            <svg class="shared-phone-bezel" viewBox="0 0 206.3 408.2" preserveAspectRatio="none" aria-hidden="true"><path d="m174.2 2h-142.1c-15.4 0-27.9 12.5-27.9 27.9v348.3c0 15.4 12.5 27.9 27.9 27.9h142.1c15.4 0 27.9-12.5 27.9-27.9v-348.3c0-15.4-12.5-27.9-27.9-27.9zm-47.3 12.8c1.4 0 2.5 1.1 2.5 2.5s-1.1 2.5-2.5 2.5-2.5-1.1-2.5-2.5 1.2-2.5 2.5-2.5zm-36.9 0.8h24c0.9 0 1.7 0.7 1.7 1.7s-0.8 1.7-1.7 1.7h-24c-0.9 0-1.7-0.7-1.7-1.7s0.8-1.7 1.7-1.7zm101.9 364.2c0 9.1-7.4 16.5-16.5 16.5h-144.3c-9.1 0-16.5-7.4-16.5-16.5v-351c0-9.1 7.4-16.5 16.5-16.5h21.5v4.5c0 5.1 4.2 9.3 9.3 9.3h82.7c5.1 0 9.3-4.2 9.3-9.3v-4.5h21.4c9.1 0 16.5 7.4 16.5 16.5v351z" fill="#000"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Final -->
+      <div class="v3-cta-box">
+        <div>
+          <span class="spec-badge">Contato · Novos Projetos &amp; Oportunidades</span>
+          <h2 style="font-family:var(--font-cond);font-size:clamp(2.2rem,4vw,4rem);font-weight:400;line-height:0.95;margin-block:0.45rem;">VAMOS TIRAR ESSA IDEIA DO PAPEL?</h2>
+          <p style="font-size:1rem;color:rgba(253,249,233,0.9);max-inline-size:50ch;">Se você procura alguém para pensar estratégia, criar conteúdo, automatizar processos e edição de vídeo com Claude e gerar comunicação com propósito, vamos conversar.</p>
+        </div>
+        <a href="https://www.linkedin.com/in/kailanesilva/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding:0.85rem 1.8rem;border-radius:999px;font-size:0.95rem;">linkedin.com/in/kailanesilva ↗</a>
+      </div>
     </div>
   </section>
 
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p><span class="footer-script">Kailane Silva</span> · Publicidade e Propaganda &amp; Social Media</p>
+      <a href="#inicio" class="footer-top-link">Voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <script src="/mockup/preview-shared.js" defer></script>
   <script>
-    const heroFrame = document.getElementById('hero-canvas-frame');
-    const scaleHero = () => {
-      if (window.innerWidth <= 780) heroFrame.style.removeProperty('--hero-scale');
-      else heroFrame.style.setProperty('--hero-scale', String(heroFrame.clientWidth / 1920));
-    };
-    scaleHero(); window.addEventListener('resize', scaleHero);
 
     const vaultData = {
       'frutuoso-ig': {
