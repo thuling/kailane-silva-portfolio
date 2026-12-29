@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Preview V1 — Editorial Curated (portfolios.here) | Kailane Silva</title>
+  <link rel="stylesheet" href="/mockup/preview-shared.css">
+  <style>
+    body { background: var(--cream); color: var(--ink); }
+    .wrap { max-inline-size: 1360px; margin-inline: auto; padding-inline: clamp(1rem, 2.6vw, 2.5rem); }
+
+    /* Header editorial estilo portfolios.here */
+    .v1-nav {
+      background: rgba(74, 10, 5, 0.96);
+      border-block-end: 1px solid rgba(223, 216, 178, 0.22);
+      color: var(--cream);
+    }
+    .v1-nav-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      min-block-size: 3.9rem;
+    }
+    .v1-brand { font-family: var(--font-script); font-size: 2.15rem; color: var(--champagne); line-height: 1; }
+    .v1-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.35rem; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; }
+    .v1-links a:hover { color: var(--champagne); }
+    .v1-cta-pill {
+      padding: 0.45rem 1.05rem; border-radius: 999px; border: 1px solid var(--champagne);
+      color: var(--champagne); font-weight: 700;
+    }
+    .v1-cta-pill:hover { background: var(--champagne); color: var(--burgundy-bar); }
+
+    /* Seção Sobre + Metadados "Agora / Antes / Foco" (inspirado no portfolios.here) */
+    .v1-about { padding-block: clamp(2.5rem, 4.5vw, 4.25rem); background: var(--cream); }
+    .v1-about-grid {
+      display: grid; grid-template-columns: minmax(280px, 4.5fr) minmax(320px, 7.5fr);
+      gap: clamp(1.75rem, 3.5vw, 3.5rem); align-items: start;
+    }
+    .v1-portrait-card {
+      position: relative; border-radius: 1rem; overflow: clip;
+      box-shadow: 0 20px 44px rgba(18, 13, 12, 0.16);
+      border: 1px solid rgba(92, 12, 11, 0.15);
+    }
+    .v1-portrait-card img { inline-size: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 18%; }
+    .v1-portrait-tag {
+      position: absolute; inset-block-end: 0.9rem; inset-inline: 0.9rem;
+      background: rgba(253, 249, 233, 0.92); backdrop-filter: blur(10px);
+      border: 1px solid rgba(92, 12, 11, 0.18); border-radius: 0.7rem;
+      padding: 0.65rem 0.9rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+      font-size: 0.78rem; color: var(--ink);
+    }
+    .v1-portrait-tag strong { color: var(--burgundy); }
+    .kicker { display: inline-block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--burgundy); margin-block-end: 0.65rem; }
+    .kicker-light { color: var(--champagne); }
+    .v1-title-lockup { display: flex; align-items: baseline; gap: 0.45rem; line-height: 0.92; margin-block-end: 1rem; }
+    .v1-title-lockup .script { font-family: var(--font-script); font-size: clamp(3rem, 5vw, 5.2rem); color: var(--burgundy); font-weight: 400; }
+    .v1-title-lockup .serif { font-family: var(--font-semi); font-size: clamp(3rem, 5vw, 5.2rem); color: var(--burgundy); font-weight: 400; text-transform: uppercase; }
+    .v1-lead { font-size: clamp(1.15rem, 1.8vw, 1.45rem); font-weight: 700; color: var(--burgundy); margin-block-end: 0.85rem; }
+    .v1-prose { font-size: 1.02rem; line-height: 1.6; color: var(--ink); max-inline-size: 62ch; display: grid; gap: 0.8rem; }
+
+    /* Tabela estruturada Agora / Antes / Fontes (portfolios.here detail metadata) */
+    .curated-meta {
+      margin-block-start: 1.6rem;
+      border-block: 1px solid rgba(92, 12, 11, 0.18);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+      padding-block: 1.15rem;
+    }
+    .curated-meta-col span {
+      display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--ink-muted); margin-block-end: 0.3rem;
+    }
+    .curated-meta-col strong { font-size: 0.92rem; color: var(--ink); display: block; line-height: 1.35; }
+    .curated-meta-col small { font-size: 0.8rem; color: var(--burgundy); font-weight: 700; }
+
+    /* Bloco Automação com IA */
+    .v1-ai-band {
+      margin-block-start: 1.6rem;
+      background: linear-gradient(135deg, #2b120d 0%, #5c0c0b 100%);
+      color: var(--cream); border-radius: 1rem; padding: 1.4rem 1.5rem;
+      display: grid; grid-template-columns: 1.1fr 1.9fr; gap: 1.25rem; align-items: center;
+      box-shadow: 0 16px 36px rgba(92, 12, 11, 0.22);
+    }
+    .v1-ai-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.28rem 0.72rem; border-radius: 999px;
+      background: rgba(255, 240, 203, 0.16); border: 1px solid rgba(255, 240, 203, 0.42);
+      color: var(--star-cream); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      margin-block-end: 0.55rem;
+    }
+    .v1-ai-band h3 { font-family: var(--font-cond); font-size: clamp(1.7rem, 2.5vw, 2.3rem); font-weight: 400; color: var(--star-cream); line-height: 1; margin-block-end: 0.45rem; }
+    .v1-ai-band p { font-size: 0.92rem; color: rgba(253, 249, 233, 0.9); line-height: 1.5; }
+    .v1-ai-pills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; }
+    .v1-ai-pill {
+      background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(223, 216, 178, 0.24);
+      border-radius: 0.65rem; padding: 0.75rem 0.9rem;
+    }
+    .v1-ai-pill strong { display: block; font-size: 0.84rem; color: var(--champagne); margin-block-end: 0.15rem; }
+    .v1-ai-pill span { font-size: 0.78rem; color: rgba(253, 249, 233, 0.84); line-height: 1.35; display: block; }
+
+    /* Barra de Filtro em Linguagem Natural "Mad-Libs" (portfolios.here!) */
+    .v1-showcase { background: var(--maroon); color: var(--cream); padding-block: clamp(2.5rem, 4.5vw, 4rem); }
+    .madlibs-bar {
+      background: rgba(253, 249, 233, 0.09); backdrop-filter: blur(12px);
+      border: 1px solid rgba(223, 216, 178, 0.28); border-radius: 999px;
+      padding: 0.7rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;
+      margin-block-end: 2rem;
+    }
+    .madlibs-sentence {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem;
+      font-size: 0.96rem; color: rgba(253, 249, 233, 0.82);
+    }
+    .madlibs-select {
+      appearance: none; background: var(--cream); color: var(--burgundy);
+      border: 1px solid var(--champagne); border-radius: 999px;
+      padding: 0.34rem 0.9rem; font-weight: 700; font-size: 0.86rem; cursor: pointer;
+    }
+    .madlibs-count { font-size: 0.8rem; color: var(--champagne); font-weight: 700; margin-inline-start: 0.3rem; }
+    .view-toggle { display: inline-flex; background: rgba(0,0,0,0.25); padding: 0.22rem; border-radius: 999px; border: 1px solid rgba(223,216,178,0.25); }
+    .view-toggle button {
+      border: 0; background: transparent; color: var(--champagne);
+      padding: 0.34rem 0.85rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .view-toggle button.is-active { background: var(--champagne); color: var(--burgundy-bar); }
+
+    /* Ecossistema Frutuoso em Abas Curadas */
+    .frutuoso-hub {
+      background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(223, 216, 178, 0.28);
+      border-radius: 1.15rem; padding: clamp(1.25rem, 2.6vw, 2.25rem); margin-block-end: 2.25rem;
+    }
+    .frutuoso-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-block-end: 1.35rem; }
+    .cond-title { font-family: var(--font-cond); font-size: clamp(2.4rem, 4vw, 4rem); font-weight: 400; line-height: 0.94; color: #fff; text-transform: uppercase; }
+    .script-sub { font-family: var(--font-script); font-size: clamp(2.2rem, 3.4vw, 3.6rem); color: var(--champagne); line-height: 1; margin-block-start: -0.2rem; }
+    .hub-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .hub-tab {
+      background: rgba(253, 249, 233, 0.08); border: 1px solid rgba(223, 216, 178, 0.3);
+      color: var(--champagne); padding: 0.5rem 1rem; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; transition: all 0.2s ease;
+    }
+    .hub-tab.is-active { background: var(--star-cream); color: var(--burgundy-bar); border-color: var(--star-cream); }
+    .hub-panel { display: none; }
+    .hub-panel.is-active { display: grid; grid-template-columns: minmax(280px, 4.4fr) minmax(320px, 7.6fr); gap: 1.75rem; align-items: center; }
+    .hub-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; margin-block: 1rem; }
+    .hub-stat { background: rgba(255,255,255,0.06); border: 1px solid rgba(223,216,178,0.2); border-radius: 0.65rem; padding: 0.7rem; }
+    .hub-stat strong { display: block; font-family: var(--font-cond); font-weight: 400; font-size: 1.85rem; color: var(--star-cream); line-height: 1; }
+    .hub-stat span { font-size: 0.72rem; color: rgba(253,249,233,0.8); }
+    .dual-media { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; align-items: start; }
+    .tri-media { display: grid; grid-template-columns: 1.15fr 0.92fr 0.92fr; gap: 0.85rem; align-items: start; }
+    .shot-card {
+      position: relative; border-radius: 0.75rem; overflow: clip;
+      border: 1px solid rgba(223, 216, 178, 0.35); background: #140a08;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.38); cursor: zoom-in; padding: 0; text-align: left; inline-size: 100%;
+    }
+    .shot-card img { inline-size: 100%; display: block; transition: transform 0.45s ease; }
+    .shot-card:hover img { transform: scale(1.03); }
+    .shot-label {
+      position: absolute; inset-block-start: 0.65rem; inset-inline-start: 0.65rem;
+      background: rgba(18, 9, 7, 0.84); color: var(--star-cream);
+      border: 1px solid rgba(255, 240, 203, 0.4); border-radius: 999px;
+      padding: 0.24rem 0.68rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    /* Grade / Lista Editorial de Cases & Fotografia (portfolios.here dual density) */
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.15rem; }
+    .gallery-grid.is-list { grid-template-columns: 1fr; gap: 0.55rem; }
+    .case-tile {
+      background: rgba(253, 249, 233, 0.07); border: 1px solid rgba(223, 216, 178, 0.24);
+      border-radius: 0.9rem; overflow: clip; transition: transform 0.25s ease, border-color 0.25s ease;
+      display: flex; flex-direction: column;
+    }
+    .case-tile:hover { transform: translateY(-4px); border-color: var(--star-cream); }
+    .case-tile-media { aspect-ratio: 4 / 3; overflow: clip; position: relative; background: #140a08; }
+    .case-tile-media img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center 20%; }
+    .case-tile-body { padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+    .case-tile-meta { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .case-tile-title { font-weight: 700; font-size: 1rem; color: var(--star-cream); }
+    .case-tile-tag { font-size: 0.7rem; padding: 0.2rem 0.58rem; border-radius: 999px; background: rgba(255, 240, 203, 0.14); color: var(--champagne); font-weight: 700; }
+    .case-tile-quote { font-size: 0.86rem; color: rgba(253, 249, 233, 0.84); font-style: italic; line-height: 1.45; }
+    .case-tile-action {
+      margin-block-start: auto; padding-block-start: 0.6rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.76rem; font-weight: 700; color: var(--champagne);
+    }
+    .gallery-grid.is-list .case-tile { flex-direction: row; align-items: center; padding: 0.65rem 1rem; gap: 1rem; }
+    .gallery-grid.is-list .case-tile-media { inline-size: 72px; block-size: 54px; aspect-ratio: auto; border-radius: 0.45rem; flex-shrink: 0; }
+    .gallery-grid.is-list .case-tile-body { flex-direction: row; align-items: center; justify-content: space-between; padding: 0; gap: 1rem; }
+    .gallery-grid.is-list .case-tile-quote { flex: 1; }
+    .gallery-grid.is-list .case-tile-action { padding: 0; }
+    .case-tile.is-hidden { display: none; }
+
+    /* Seção Formação & 8 Certificados com Nova Foto */
+    .v1-formacao { background: var(--cream); color: var(--ink); padding-block: clamp(2.5rem, 4.5vw, 4rem); }
+    .v1-formacao-grid { display: grid; grid-template-columns: minmax(320px, 7.5fr) minmax(260px, 4.5fr); gap: 2.25rem; align-items: start; }
+    .cert-filters { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-block: 1rem 1.25rem; }
+    .cert-filter {
+      padding: 0.34rem 0.82rem; border-radius: 999px; border: 1px solid rgba(92, 12, 11, 0.28);
+      background: var(--cream-tint); color: var(--burgundy); font-size: 0.76rem; font-weight: 700;
+    }
+    .cert-filter.is-active { background: var(--burgundy); color: var(--cream); border-color: var(--burgundy); }
+    .cert-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
+    .cert-card {
+      background: var(--cream-tint); border: 1px solid rgba(92, 12, 11, 0.16); border-radius: 0.7rem;
+      padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.25rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .cert-card:hover { transform: translateY(-2px); border-color: var(--burgundy); background: #fff; }
+    .cert-card.is-hidden { display: none; }
+    .cert-top { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .cert-pill { background: var(--burgundy); color: var(--cream); font-size: 0.68rem; font-weight: 700; padding: 0.18rem 0.55rem; border-radius: 999px; }
+    .cert-pill.is-new { background: #1e40af; }
+    .cert-org { font-size: 0.74rem; font-weight: 700; color: var(--burgundy); text-transform: uppercase; letter-spacing: 0.06em; }
+    .cert-card h3 { font-size: 0.94rem; color: var(--ink); }
+    .cert-card p { font-size: 0.8rem; color: var(--ink-muted); }
+
+    /* Frosted Lightbox com Contador de Deck (portfolios.here!) */
+    dialog.frosted-deck {
+      margin: auto; inline-size: min(94dvw, 960px); max-block-size: 92dvh;
+      background: rgba(24, 12, 10, 0.92); backdrop-filter: blur(22px);
+      color: var(--cream); border: 1px solid rgba(223, 216, 178, 0.34);
+      border-radius: 1rem; padding: 1.15rem; box-shadow: 0 32px 90px rgba(0,0,0,0.75);
+    }
+    dialog.frosted-deck::backdrop { background: rgba(12, 4, 3, 0.78); backdrop-filter: blur(8px); }
+    .deck-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block-end: 0.85rem; border-block-end: 1px solid rgba(223,216,178,0.2); }
+    .deck-counter { font-family: monospace; font-size: 0.85rem; color: var(--champagne); background: rgba(255,255,255,0.08); padding: 0.25rem 0.65rem; border-radius: 999px; }
+    .deck-stage { padding-block: 1rem; display: grid; place-items: center; }
+    .deck-stage img { max-block-size: 68dvh; max-inline-size: 100%; border-radius: 0.6rem; object-fit: contain; }
+    .deck-foot { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .deck-btn { padding: 0.45rem 0.95rem; border-radius: 999px; border: 1px solid rgba(223,216,178,0.4); background: rgba(255,255,255,0.08); color: var(--star-cream); font-size: 0.8rem; font-weight: 700; }
+    .deck-btn:hover { background: var(--champagne); color: var(--burgundy-bar); }
+
+    @media (max-width: 960px) {
+      .v1-about-grid, .v1-ai-band, .hub-panel.is-active, .v1-formacao-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .curated-meta { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .gallery-grid, .cert-list, .v1-ai-pills, .tri-media { grid-template-columns: 1fr; }
+      .v1-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-switcher">
+    <span class="preview-switcher-badge">Preview Interativo · 3 Propostas 2026</span>
+    <div class="preview-switcher-links">
+      <a href="/mockup/v1-curated.html" class="is-current">01 · Editorial Curated (portfolios.here)</a>
+      <a href="/mockup/v2-studio.html">02 · Studio Index (directoryyy.com)</a>
+      <a href="/mockup/v3-vault.html">03 · Creative Vault (designeer.xyz)</a>
+    </div>
+  </div>
+
+  <header class="v1-nav">
+    <div class="wrap v1-nav-inner">
+      <a href="#inicio" class="v1-brand">Kailane Silva</a>
+      <nav class="v1-links">
+        <a href="#sobre">Sobre &amp; IA</a>
+        <a href="#cases">Ecossistema &amp; Cases</a>
+        <a href="#formacao">Formação (08)</a>
+        <a href="https://www.linkedin.com/in/kailanesilva/" target="_blank" rel="noopener" class="v1-cta-pill">Vamos Conversar</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="inicio">
+    <div class="hero-canvas-frame" id="hero-canvas-frame">
+      <div class="hero-canvas">
+        <div class="hero-el hero-bg-1"><img src="/assets/media/slide1-bg-left-filming.jpg" alt=""></div>
+        <div class="hero-el hero-bg-2"><img src="/assets/media/slide1-bg-center-monitor.jpg" alt=""></div>
+        <div class="hero-el hero-bg-3"><img src="/assets/media/slide1-bg-right-mic.jpg" alt=""></div>
+        <div class="hero-el hero-dark-overlay"></div>
+        <h1 class="hero-el hero-word-portfolio"><span class="hero-word-portfolio-inner">PORTFÓLIO</span></h1>
+        <div class="hero-el hero-cutout-box"><img src="/assets/media/kailane-hero-cutout.png" alt="Kailane Silva"></div>
+        <div class="hero-el hero-name-first"><span class="hero-name-first-inner">Kailane</span></div>
+        <div class="hero-el hero-name-last"><span class="hero-name-last-inner">Silva</span></div>
+        <div class="hero-el hero-star-bl"><svg class="svg-full ambient-spin" viewBox="0 0 260.4 260.4"><path d="M130.17 0L146.5 69.24 195.26 17.44 174.78 85.57 242.91 65.09 191.1 113.85 260.35 130.17 191.1 146.5 242.91 195.26 174.78 174.78 195.26 242.91 146.5 191.1 130.17 260.35 113.85 191.1 65.09 242.91 85.57 174.78 17.44 195.26 69.24 146.5 0 130.17 69.24 113.85 17.44 65.09 85.57 85.57 65.09 17.44 113.85 69.24z" fill="#5c0c0b"/></svg></div>
+        <div class="hero-el hero-star-tr"><svg class="svg-full ambient-spin" viewBox="0 0 260.4 260.4"><path d="M130.17 0L146.5 69.24 195.26 17.44 174.78 85.57 242.91 65.09 191.1 113.85 260.35 130.17 191.1 146.5 242.91 195.26 174.78 174.78 195.26 242.91 146.5 191.1 130.17 260.35 113.85 191.1 65.09 242.91 85.57 174.78 17.44 195.26 69.24 146.5 0 130.17 69.24 113.85 17.44 65.09 85.57 85.57 65.09 17.44 113.85 69.24z" fill="#5c0c0b"/></svg></div>
+      </div>
+    </div>
+    <div class="marquee-bar">
+      <div class="marquee-track">
+        <div class="marquee-half">
+          <div class="marquee-group"><span>Frutuoso Advocacia · 149k Views</span><span class="marquee-sep">✦</span><span>LinkedIn Corporativo · 3,3 mil</span><span class="marquee-sep">✦</span><span>@auditoriofrutuosorecife</span><span class="marquee-sep">✦</span><span>Automação com IA</span><span class="marquee-sep">✦</span><span>Fotografia &amp; Cobertura</span><span class="marquee-sep">✦</span><span>8 Certificações 2025–2026</span><span class="marquee-sep">✦</span></div>
+          <div class="marquee-group"><span>Frutuoso Advocacia · 149k Views</span><span class="marquee-sep">✦</span><span>LinkedIn Corporativo · 3,3 mil</span><span class="marquee-sep">✦</span><span>@auditoriofrutuosorecife</span><span class="marquee-sep">✦</span><span>Automação com IA</span><span class="marquee-sep">✦</span><span>Fotografia &amp; Cobertura</span><span class="marquee-sep">✦</span><span>8 Certificações 2025–2026</span><span class="marquee-sep">✦</span></div>
+        </div>
+        <div class="marquee-half" aria-hidden="true">
+          <div class="marquee-group"><span>Frutuoso Advocacia · 149k Views</span><span class="marquee-sep">✦</span><span>LinkedIn Corporativo · 3,3 mil</span><span class="marquee-sep">✦</span><span>@auditoriofrutuosorecife</span><span class="marquee-sep">✦</span><span>Automação com IA</span><span class="marquee-sep">✦</span><span>Fotografia &amp; Cobertura</span><span class="marquee-sep">✦</span><span>8 Certificações 2025–2026</span><span class="marquee-sep">✦</span></div>
+          <div class="marquee-group"><span>Frutuoso Advocacia · 149k Views</span><span class="marquee-sep">✦</span><span>LinkedIn Corporativo · 3,3 mil</span><span class="marquee-sep">✦</span><span>@auditoriofrutuosorecife</span><span class="marquee-sep">✦</span><span>Automação com IA</span><span class="marquee-sep">✦</span><span>Fotografia &amp; Cobertura</span><span class="marquee-sep">✦</span><span>8 Certificações 2025–2026</span><span class="marquee-sep">✦</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO SOBRE + CABEÇALHO CURATORIAL (portfolios.here) + AUTOMAÇÃO IA -->
+  <section id="sobre" class="v1-about">
+    <div class="wrap v1-about-grid">
+      <div class="v1-portrait-card">
+        <img src="/assets/media/kailane-sobre-portrait.jpg" alt="Kailane Silva sorrindo">
+        <div class="v1-portrait-tag">
+          <span><strong>Analista de Mídias Sociais</strong> · Frutuoso</span>
+          <span>Recife, PE</span>
+        </div>
+      </div>
+      <div>
+        <span class="kicker">VERSÃO 01 · EDITORIAL CURATED (INSPIRAÇÃO PORTFOLIOS.HERE)</span>
+        <h2 class="v1-title-lockup"><span class="script">Sobre</span><span class="serif">MIM</span></h2>
+        <p class="v1-lead">Eu gosto de transformar ideia em presença — unindo estratégia, estética e automação com IA.</p>
+        <div class="v1-prose">
+          <p>Sou publicitária em formação (UNINASSAU) e Analista de Mídias Sociais na Frutuoso Advocacia. Desde 2020, atuo com comunicação digital, estratégia de conteúdo, fotografia, cobertura de eventos e produção audiovisual.</p>
+          <p><strong>Automatizei meu fluxo de trabalho usando Inteligência Artificial</strong> para escalar pesquisa, calendários editoriais, roteiros e entregas recorrentes — liberando foco total para direção criativa, posicionamento e resultado comercial.</p>
+        </div>
+
+        <div class="curated-meta">
+          <div class="curated-meta-col">
+            <span>Agora em</span>
+            <strong>Frutuoso Advocacia</strong>
+            <small>Analista de Mídias Sociais (Out 2026)</small>
+          </div>
+          <div class="curated-meta-col">
+            <span>Trajetória</span>
+            <strong>DadosX · Ceress · Lins Cosmetics</strong>
+            <small>Social Media, Vídeo &amp; Cobertura</small>
+          </div>
+          <div class="curated-meta-col">
+            <span>Foco &amp; Direção</span>
+            <strong>Estratégia + IA Aplicada</strong>
+            <small>Expansão Mercado Internacional</small>
+          </div>
+        </div>
+
+        <div class="v1-ai-band">
+          <div>
+            <span class="v1-ai-badge">✦ Fluxo Automatizado com IA</span>
+            <h3>TRABALHO AUTOMATIZADO COM IA</h3>
+            <p>Integro ChatGPT, engenharia de prompts e ferramentas de IA no dia a dia de Social Media para produzir mais rápido, com consistência e leitura de dados.</p>
+          </div>
+          <div class="v1-ai-pills">
+            <div class="v1-ai-pill"><strong>01 · Pautas &amp; Roteiros</strong><span>Prompts estruturados para transformar temas jurídicos complexos em ganchos claros.</span></div>
+            <div class="v1-ai-pill"><strong>02 · Calendário &amp; Fluxo</strong><span>Automações de organização editorial para Instagram Saúde, LinkedIn e Auditório.</span></div>
+            <div class="v1-ai-pill"><strong>03 · Audiovisual com IA</strong><span>Apoio de IA em narração, decupagem, legendas dinâmicas e cortes de Reels (DadosX/Frutuoso).</span></div>
+            <div class="v1-ai-pill"><strong>04 · Inteligência &amp; Métricas</strong><span>Análise acelerada de performance e tendências com base em dados reais de mercado.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO CASES COM FILTRO "MAD-LIBS" + ECOSSISTEMA FRUTUOSO + GALERIA GRADE/LISTA -->
+  <section id="cases" class="v1-showcase">
+    <div class="wrap">
+      <!-- Barra Natural-Language Filter (portfolios.here) -->
+      <div class="madlibs-bar">
+        <div class="madlibs-sentence">
+          <span>Exibindo</span>
+          <select id="filter-cat" class="madlibs-select" aria-label="Filtrar por categoria">
+            <option value="all">Todos os Trabalhos</option>
+            <option value="frutuoso">Ecossistema Frutuoso</option>
+            <option value="foto">Fotografia &amp; Cobertura</option>
+            <option value="social">Social Media &amp; Branding</option>
+          </select>
+          <span>no formato</span>
+          <span class="madlibs-count" id="visible-count">08 entregas em destaque</span>
+        </div>
+        <div class="view-toggle" role="group" aria-label="Modo de visualização">
+          <button type="button" id="btn-grid" class="is-active">Grade</button>
+          <button type="button" id="btn-list">Lista Editorial</button>
+        </div>
+      </div>
+
+      <!-- Ecossistema Frutuoso em Abas (Instagram 2026 + LinkedIn + Auditório) -->
+      <div class="frutuoso-hub">
+        <div class="frutuoso-top">
+          <div>
+            <span class="kicker kicker-light">CASE PRINCIPAL · ECOSSISTEMA MULTICANAL</span>
+            <h2 class="cond-title">FRUTUOSO ADVOCACIA</h2>
+            <p class="script-sub">Instagram · LinkedIn · Auditório</p>
+          </div>
+          <div class="hub-tabs" role="tablist">
+            <button type="button" class="hub-tab is-active" data-tab="ig">Instagram Saúde · 149k</button>
+            <button type="button" class="hub-tab" data-tab="li">LinkedIn · 3,3 mil</button>
+            <button type="button" class="hub-tab" data-tab="aud">Auditório · @auditoriofrutuosorecife</button>
+          </div>
+        </div>
+
+        <!-- Aba 1: Instagram Antes × Novo Feed 2026 -->
+        <div class="hub-panel is-active" data-panel="ig">
+          <div>
+            <p style="font-size:1rem;line-height:1.55;color:rgba(253,249,233,0.92);">Evolução completa da presença no Instagram voltado ao <strong>Direito da Saúde</strong> — da estratégia de pautas e design editorial até captação, edição de Reels e análise de resultados comerciais.</p>
+            <div class="hub-stats">
+              <div class="hub-stat"><strong>149 mil</strong><span>Views no destaque SulAmérica</span></div>
+              <div class="hub-stat"><strong>5.119</strong><span>Views em vídeo institucional</span></div>
+              <div class="hub-stat"><strong>Analista</strong><span>Promovida em Out/2026</span></div>
+            </div>
+            <p style="font-size:0.86rem;color:var(--champagne);">Clique em qualquer imagem para abrir o Lightbox com contador de deck (← / →).</p>
+          </div>
+          <div class="dual-media">
+            <button type="button" class="shot-card" data-deck-idx="0">
+              <span class="shot-label">Antes</span>
+              <img src="/assets/media/projeto1-frutuoso-antes.jpg" alt="Feed Frutuoso Antes">
+            </button>
+            <button type="button" class="shot-card" data-deck-idx="1" style="border-color:var(--star-cream);">
+              <span class="shot-label" style="background:var(--burgundy);">Depois · Novo Feed 2026</span>
+              <img src="/assets/media/updates/frutuoso-feed-2026.jpg" alt="Novo Feed Frutuoso 2026 com 149 mil views">
+            </button>
+          </div>
+        </div>
+
+        <!-- Aba 2: LinkedIn Corporativo Frutuoso -->
+        <div class="hub-panel" data-panel="li">
+          <div>
+            <p style="font-size:1rem;line-height:1.55;color:rgba(253,249,233,0.92);">Responsável pela gestão e produção editorial do <strong>LinkedIn corporativo da Frutuoso Advocacia</strong> — traduzindo a autoridade técnica dos 16 anos do escritório em carrosséis documentais, cultura interna e artigos jurídicos.</p>
+            <div class="hub-stats">
+              <div class="hub-stat"><strong>3,3 mil</strong><span>Seguidores B2B</span></div>
+              <div class="hub-stat"><strong>13 págs.</strong><span>Carrossel Retrospectiva 2026</span></div>
+              <div class="hub-stat"><strong>16 anos</strong><span>Posicionamento institucional</span></div>
+            </div>
+            <p style="font-size:0.86rem;color:var(--champagne);">Destaques recentes: <em>Retrospectiva Frutuoso 2026</em>, <em>Recesso forense e Direito à Saúde</em> e <em>Núcleo Jurídico</em>.</p>
+          </div>
+          <div class="dual-media">
+            <button type="button" class="shot-card" data-deck-idx="2">
+              <span class="shot-label">Página Corporativa</span>
+              <img src="/assets/media/updates/frutuoso-linkedin-home.png" alt="LinkedIn Frutuoso Advocacia estruturado">
+            </button>
+            <button type="button" class="shot-card" data-deck-idx="3">
+              <span class="shot-label">Carrossel Editorial</span>
+              <img src="/assets/media/updates/frutuoso-linkedin-posts.png" alt="Publicações LinkedIn Frutuoso Retrospectiva 2026">
+            </button>
+          </div>
+        </div>
+
+        <!-- Aba 3: Instagram do Auditório -->
+        <div class="hub-panel" data-panel="aud">
+          <div>
+            <p style="font-size:1rem;line-height:1.55;color:rgba(253,249,233,0.92);">Gestão criativa e comercial do <strong>@auditoriofrutuosorecife</strong> — espaço para eventos em Recife-PE com mais de 1.000 eventos realizados, unindo direção visual limpa, planta 3D interativa e carrosséis focados em conversão via WhatsApp.</p>
+            <div class="hub-stats">
+              <div class="hub-stat"><strong>+1.000</strong><span>Eventos realizados</span></div>
+              <div class="hub-stat"><strong>63 posts</strong><span>Direção visual consistente</span></div>
+              <div class="hub-stat"><strong>Conversão</strong><span>Tabela &amp; agendamento</span></div>
+            </div>
+          </div>
+          <div class="tri-media">
+            <button type="button" class="shot-card" data-deck-idx="4">
+              <span class="shot-label">Perfil @auditorio</span>
+              <img src="/assets/media/updates/auditorio-perfil.png" alt="Perfil Auditório Frutuoso">
+            </button>
+            <button type="button" class="shot-card" data-deck-idx="5">
+              <span class="shot-label">Post Cadeira</span>
+              <img src="/assets/media/updates/auditorio-post-cadeira.png" alt="Seu evento merece um lugar à altura">
+            </button>
+            <button type="button" class="shot-card" data-deck-idx="6">
+              <span class="shot-label">Post Planta 3D</span>
+              <img src="/assets/media/updates/auditorio-post-planta3d.png" alt="Qual o local ideal para o seu evento?">
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grade / Lista Editorial (Fotografia autoral CEJUSC/CAIXA + Demais Cases) -->
+      <div class="gallery-grid" id="gallery-grid">
+        <article class="case-tile" data-cat="foto">
+          <div class="case-tile-media"><img src="/assets/media/updates/foto-cobertura-cejusc.jpg" alt="Cobertura fotográfica no CEJUSC"></div>
+          <div class="case-tile-body">
+            <div class="case-tile-meta"><span class="case-tile-title">Cobertura Documental · CEJUSC</span><span class="case-tile-tag">Fotografia Autoral</span></div>
+            <p class="case-tile-quote">"Registro editorial dos bastidores jurídicos em tempo real, transformando presença em autoridade."</p>
+            <div class="case-tile-action"><span>Frutuoso Advocacia</span><button type="button" class="deck-btn" data-deck-idx="7">Preview ↗</button></div>
+          </div>
+        </article>
+
+        <article class="case-tile" data-cat="foto">
+          <div class="case-tile-media"><img src="/assets/media/updates/foto-captacao-caixa.jpg" alt="Captação em campo na CAIXA"></div>
+          <div class="case-tile-body">
+            <div class="case-tile-meta"><span class="case-tile-title">Captação em Campo · Entrevistas</span><span class="case-tile-tag">Direção &amp; Áudio</span></div>
+            <p class="case-tile-quote">"Bastidores de gravação externa com microfone sem fio para Reels e cobertura institucional."</p>
+            <div class="case-tile-action"><span>Produção in loco</span><button type="button" class="deck-btn" data-deck-idx="8">Preview ↗</button></div>
+          </div>
+        </article>
+
+        <article class="case-tile" data-cat="frutuoso">
+          <div class="case-tile-media"><img src="/assets/media/updates/auditorio-post-precos.png" alt="Carrossel de valores Auditório Frutuoso"></div>
+          <div class="case-tile-body">
+            <div class="case-tile-meta"><span class="case-tile-title">Auditório Frutuoso · Conversão</span><span class="case-tile-tag">@auditoriofrutuosorecife</span></div>
+            <p class="case-tile-quote">"Carrossel estruturado com diferenciais (LED 4K, som, coffee break) e tabela direta para reservas."</p>
+            <div class="case-tile-action"><span>Instagram Eventos</span><button type="button" class="deck-btn" data-deck-idx="9">Preview ↗</button></div>
+          </div>
+        </article>
+
+        <article class="case-tile" data-cat="social">
+          <div class="case-tile-media"><img src="/assets/media/projeto2-lins-cosmetics-grid.jpg" alt="Lins Cosmetics"></div>
+          <div class="case-tile-body">
+            <div class="case-tile-meta"><span class="case-tile-title">Lins Cosmetics</span><span class="case-tile-tag">Beleza &amp; E-commerce</span></div>
+            <p class="case-tile-quote">"Fotografia de produto, vídeo e feed planejados para valorizar a marca e gerar vendas."</p>
+            <div class="case-tile-action"><span>Projeto 02</span><button type="button" class="deck-btn" data-deck-idx="10">Preview ↗</button></div>
+          </div>
+        </article>
+
+        <article class="case-tile" data-cat="social">
+          <div class="case-tile-media"><img src="/assets/media/projeto3-ceress-outdoor.png" alt="Ceress Idioma Outdoor"></div>
+          <div class="case-tile-body">
+            <div class="case-tile-meta"><span class="case-tile-title">Ceress Idioma × Paulo Freire</span><span class="case-tile-tag">Outdoor &amp; Co-branding</span></div>
+            <p class="case-tile-quote">"Campanha de mídia exterior conectando duas instituições em comunicação clara e atrativa."</p>
+            <div class="case-tile-action"><span>Projeto 03</span><button type="button" class="deck-btn" data-deck-idx="11">Preview ↗</button></div>
+          </div>
+        </article>
+
+        <article class="case-tile" data-cat="social">
+          <div class="case-tile-media"><img src="/assets/media/projeto4-momentur-brandboard.jpg" alt="Momentur Direção Visual"></div>
+          <div class="case-tile-body">
+            <div class="case-tile-meta"><span class="case-tile-title">Momentur</span><span class="case-tile-tag">Direção Visual</span></div>
+            <p class="case-tile-quote">"Paleta, tipografia e moodboard de Instagram para traduzir exclusividade e experiência."</p>
+            <div class="case-tile-action"><span>Projeto 04</span><button type="button" class="deck-btn" data-deck-idx="12">Preview ↗</button></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMAÇÃO COM NOVA FOTO + 8 CERTIFICADOS DO LINKEDIN -->
+  <section id="formacao" class="v1-formacao">
+    <div class="wrap v1-formacao-grid">
+      <div>
+        <span class="kicker">FORMAÇÃO ACADÊMICA &amp; 8 CERTIFICAÇÕES DO LINKEDIN</span>
+        <h2 style="font-family:var(--font-semi);font-size:clamp(2.4rem,4vw,4rem);font-weight:400;line-height:1;">FORMAÇÃO &amp; CURSOS</h2>
+        <div class="cert-filters">
+          <button type="button" class="cert-filter is-active" data-cf="all">Todos (10)</button>
+          <button type="button" class="cert-filter" data-cf="2026">Recentes 2026 (5)</button>
+          <button type="button" class="cert-filter" data-cf="ia">IA &amp; Dados</button>
+          <button type="button" class="cert-filter" data-cf="acad">Graduação &amp; Idiomas</button>
+        </div>
+        <div class="cert-list">
+          <article class="cert-card" data-ctag="2026"><div class="cert-top"><span class="cert-org">O Novo Mercado</span><span class="cert-pill is-new">Out 2026 · Novo</span></div><h3>Fundamentos do Conteúdo</h3><p>Teoria das cinco camadas do conteúdo aplicada a conexão e engajamento.</p></article>
+          <article class="cert-card" data-ctag="2026 ia"><div class="cert-top"><span class="cert-org">O Novo Mercado</span><span class="cert-pill is-new">Set 2026 · IA</span></div><h3>ChatGPT &amp; Prompt de Comando</h3><p>Engenharia de prompts e automação de rotinas criativas com IA.</p></article>
+          <article class="cert-card" data-ctag="2026 ia"><div class="cert-top"><span class="cert-org">Berlim Co.</span><span class="cert-pill">Jul 2026</span></div><h3>Monitoring, Metrics &amp; Market Intelligence</h3><p>Análise de dados, social listening e inteligência de mercado.</p></article>
+          <article class="cert-card" data-ctag="2026 ia"><div class="cert-top"><span class="cert-org">mLabs</span><span class="cert-pill">Fev 2026</span></div><h3>Social Media Pro</h3><p>Social Listening, métricas de redes sociais e performance.</p></article>
+          <article class="cert-card" data-ctag="2026"><div class="cert-top"><span class="cert-org">Conversion</span><span class="cert-pill">Jan 2026</span></div><h3>Branding Guide</h3><p>Branding, posicionamento e arquitetura de marca digital.</p></article>
+          <article class="cert-card" data-ctag="2025"><div class="cert-top"><span class="cert-org">mLabs</span><span class="cert-pill">Dez 2025</span></div><h3>Instagram Planning Masterclass</h3><p>Benchmark, análise SWOT e planejamento estratégico de feed.</p></article>
+          <article class="cert-card" data-ctag="2025"><div class="cert-top"><span class="cert-org">Infinity School</span><span class="cert-pill">Set 2025</span></div><h3>Audiovisual Production</h3><p>Edição de vídeo e Adobe Premiere Pro para formatos digitais.</p></article>
+          <article class="cert-card" data-ctag="2025"><div class="cert-top"><span class="cert-org">Sebrae</span><span class="cert-pill">Jun 2025</span></div><h3>Content Marketing Certification</h3><p>Marketing digital e estratégia de marketing de conteúdo.</p></article>
+          <article class="cert-card" data-ctag="acad"><div class="cert-top"><span class="cert-org">UNINASSAU</span><span class="cert-pill">2025–2028</span></div><h3>Publicidade e Propaganda (Graduação)</h3><p>Bacharelado em andamento · Entrega de projetos e audiovisual.</p></article>
+          <article class="cert-card" data-ctag="acad"><div class="cert-top"><span class="cert-org">Wizard by Pearson</span><span class="cert-pill">2018–2020</span></div><h3>Inglês · Básico ao Intermediário</h3><p>Conversação, leitura e escrita voltadas ao mercado global.</p></article>
+        </div>
+      </div>
+
+      <div class="v1-portrait-card">
+        <img src="/assets/media/updates/kailane-formacao-2026.jpg" alt="Kailane Silva — Nova foto de Formação">
+        <div class="v1-portrait-tag">
+          <span><strong>Nova foto de Formação</strong></span>
+          <span>Atualizada 2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Frosted Lightbox com contador de deck -->
+  <dialog id="frosted-deck" class="frosted-deck" closedby="any">
+    <div class="deck-head">
+      <strong id="deck-title">Preview do Case</strong>
+      <div style="display:flex;align-items:center;gap:0.65rem;">
+        <span class="deck-counter" id="deck-counter">01 / 13</span>
+        <form method="dialog"><button type="submit" class="deck-btn">Fechar ✕</button></form>
+      </div>
+    </div>
+    <div class="deck-stage"><img id="deck-img" src="/assets/media/updates/frutuoso-feed-2026.jpg" alt=""></div>
+    <div class="deck-foot">
+      <button type="button" class="deck-btn" id="deck-prev">← Anterior</button>
+      <button type="button" class="deck-btn" id="deck-next">Próximo →</button>
+    </div>
+  </dialog>
+
+  <script>
+    const heroFrame = document.getElementById('hero-canvas-frame');
+    const scaleHero = () => {
+      if (!heroFrame) return;
+      if (window.innerWidth <= 780) heroFrame.style.removeProperty('--hero-scale');
+      else heroFrame.style.setProperty('--hero-scale', String(heroFrame.clientWidth / 1920));
+    };
+    scaleHero();
+    window.addEventListener('resize', scaleHero);
+
+    // Abas Ecossistema Frutuoso
+    document.querySelectorAll('.hub-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.hub-tab').forEach(b => b.classList.remove('is-active'));
+        document.querySelectorAll('.hub-panel').forEach(p => p.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        document.querySelector(`.hub-panel[data-panel="${btn.dataset.tab}"]`).classList.add('is-active');
+      });
+    });
+
+    // Filtro Mad-Libs + Toggle Grade/Lista
+    const filterCat = document.getElementById('filter-cat');
+    const grid = document.getElementById('gallery-grid');
+    const tiles = [...grid.querySelectorAll('.case-tile')];
+    const countEl = document.getElementById('visible-count');
+    filterCat.addEventListener('change', () => {
+      let n = 0;
+      tiles.forEach(t => {
+        const show = filterCat.value === 'all' || t.dataset.cat === filterCat.value;
+        t.classList.toggle('is-hidden', !show);
+        if (show) n++;
+      });
+      countEl.textContent = `${String(n + 2).padStart(2, '0')} entregas em destaque`;
+    });
+    document.getElementById('btn-grid').addEventListener('click', (e) => {
+      grid.classList.remove('is-list');
+      e.target.classList.add('is-active');
+      document.getElementById('btn-list').classList.remove('is-active');
+    });
+    document.getElementById('btn-list').addEventListener('click', (e) => {
+      grid.classList.add('is-list');
+      e.target.classList.add('is-active');
+      document.getElementById('btn-grid').classList.remove('is-active');
+    });
+
+    // Filtro Certificados
+    document.querySelectorAll('.cert-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cert-filter').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        const cf = btn.dataset.cf;
+        document.querySelectorAll('.cert-card').forEach(c => {
+          c.classList.toggle('is-hidden', cf !== 'all' && !c.dataset.ctag.includes(cf));
+        });
+      });
+    });
+
+    // Frosted Deck Lightbox com navegação ← / →
+    const deckItems = [
+      { src: '/assets/media/projeto1-frutuoso-antes.jpg', title: 'Frutuoso Advocacia — Feed Instagram (Antes)' },
+      { src: '/assets/media/updates/frutuoso-feed-2026.jpg', title: 'Frutuoso Advocacia — Novo Feed 2026 (149 mil views)' },
+      { src: '/assets/media/updates/frutuoso-linkedin-home.png', title: 'Frutuoso Advocacia — LinkedIn Corporativo (3,3 mil seguidores)' },
+      { src: '/assets/media/updates/frutuoso-linkedin-posts.png', title: 'Frutuoso Advocacia — LinkedIn Retrospectiva 2026 (13 páginas)' },
+      { src: '/assets/media/updates/auditorio-perfil.png', title: 'Auditório Frutuoso — Perfil @auditoriofrutuosorecife' },
+      { src: '/assets/media/updates/auditorio-post-cadeira.png', title: 'Auditório Frutuoso — "Seu evento merece um lugar à altura"' },
+      { src: '/assets/media/updates/auditorio-post-planta3d.png', title: 'Auditório Frutuoso — Planta 3D Interativa' },
+      { src: '/assets/media/updates/foto-cobertura-cejusc.jpg', title: 'Fotografia Autoral — Cobertura Documental no CEJUSC' },
+      { src: '/assets/media/updates/foto-captacao-caixa.jpg', title: 'Bastidores — Captação em Campo com Microfone Sem Fio' },
+      { src: '/assets/media/updates/auditorio-post-precos.png', title: 'Auditório Frutuoso — Carrossel de Valores & Conversão' },
+      { src: '/assets/media/projeto2-lins-cosmetics-grid.jpg', title: 'Projeto 02 — Lins Cosmetics (Grade Instagram)' },
+      { src: '/assets/media/projeto3-ceress-outdoor.png', title: 'Projeto 03 — Ceress Idioma × Educandário Paulo Freire' },
+      { src: '/assets/media/projeto4-momentur-brandboard.jpg', title: 'Projeto 04 — Momentur (Direção Visual)' }
+    ];
+    let idx = 0;
+    const dlg = document.getElementById('frosted-deck');
+    const showDeck = (i) => {
+      idx = (i + deckItems.length) % deckItems.length;
+      document.getElementById('deck-img').src = deckItems[idx].src;
+      document.getElementById('deck-title').textContent = deckItems[idx].title;
+      document.getElementById('deck-counter').textContent = `${String(idx + 1).padStart(2, '0')} / ${deckItems.length}`;
+      if (!dlg.open) dlg.showModal();
+    };
+    document.querySelectorAll('[data-deck-idx]').forEach(el => el.addEventListener('click', () => showDeck(Number(el.dataset.deckIdx))));
+    document.getElementById('deck-prev').addEventListener('click', () => showDeck(idx - 1));
+    document.getElementById('deck-next').addEventListener('click', () => showDeck(idx + 1));
+  </script>
+</body>
+</html>

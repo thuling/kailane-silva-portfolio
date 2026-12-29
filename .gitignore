@@ -1,6 +1,7 @@
 # Arquivos locais de apoio, mockups comparativos e PDFs de trabalho
 variacoes-mockup.html
 variacoes-mockup.css
+previews/
 server.cjs
 *.pdf
 .DS_Store
