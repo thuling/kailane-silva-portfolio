@@ -44,6 +44,7 @@
     .split-rev { grid-template-columns: minmax(340px, 7.2fr) minmax(300px, 4.8fr); border-block-start: 1px solid rgba(92, 12, 11, 0.16); }
     .split-photo { overflow: clip; }
     .split-photo img { inline-size: 100%; block-size: 100%; max-block-size: 660px; object-fit: cover; object-position: center 18%; transition: transform 0.6s ease; }
+    #formacao .split-photo img { object-position: center 48%; }
     .split-photo:hover img { transform: scale(1.03); }
     .split-body { display: flex; flex-direction: column; justify-content: center; padding: clamp(2rem, 3.6vw, 3.5rem) clamp(1.25rem, 3.5vw, 3.75rem); }
 
@@ -144,8 +145,12 @@
     .extra-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
     .extra-head h3 { font-family: var(--font-cond); font-weight: 400; font-size: 2rem; color: var(--star-cream); line-height: 1; }
     .extra-badge { padding: 0.22rem 0.65rem; border-radius: 999px; background: rgba(255,240,203,0.14); border: 1px solid rgba(255,240,203,0.35); color: var(--champagne); font-size: 0.72rem; font-weight: 700; }
-    .extra-shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; align-items: start; }
-    .extra-shots-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; align-items: start; }
+    .extra-shots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; align-items: stretch; }
+    .extra-shots .zoom-btn { aspect-ratio: 1 / 1; background: #fff; }
+    .extra-shots .zoom-btn img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top center; }
+    .extra-shots-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; align-items: stretch; }
+    .extra-shots-3 .zoom-btn { aspect-ratio: 4 / 5; background: #0c1014; }
+    .extra-shots-3 .zoom-btn img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top center; }
 
     /* Seção Edição de Vídeo (3 iPhones originais + selo Claude) */
     .video-sec { padding-block: clamp(2.25rem, 3.8vw, 3.5rem); }

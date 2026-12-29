@@ -43,6 +43,7 @@
       border: 1px solid rgba(92, 12, 11, 0.15);
     }
     .v1-portrait-card img { inline-size: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 18%; }
+    #formacao .v1-portrait-card img { object-position: center 48%; }
     .v1-portrait-tag {
       position: absolute; inset-block-end: 0.9rem; inset-inline: 0.9rem;
       background: rgba(253, 249, 233, 0.92); backdrop-filter: blur(10px);
@@ -144,8 +145,12 @@
     .hub-stat { background: rgba(255,255,255,0.06); border: 1px solid rgba(223,216,178,0.2); border-radius: 0.65rem; padding: 0.7rem; }
     .hub-stat strong { display: block; font-family: var(--font-cond); font-weight: 400; font-size: 1.85rem; color: var(--star-cream); line-height: 1; }
     .hub-stat span { font-size: 0.72rem; color: rgba(253,249,233,0.8); }
-    .dual-media { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; align-items: start; }
-    .tri-media { display: grid; grid-template-columns: 1.15fr 0.92fr 0.92fr; gap: 0.85rem; align-items: start; }
+    .dual-media { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; align-items: stretch; }
+    [data-panel="li"] .dual-media .shot-card { aspect-ratio: 1 / 1; background: #fff; }
+    [data-panel="li"] .dual-media .shot-card img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top center; }
+    .tri-media { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; align-items: stretch; }
+    .tri-media .shot-card { aspect-ratio: 4 / 5; background: #0c1014; }
+    .tri-media .shot-card img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: top center; }
     .shot-card {
       position: relative; border-radius: 0.75rem; overflow: clip;
       border: 1px solid rgba(223, 216, 178, 0.35); background: #140a08;
