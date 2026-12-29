@@ -17,17 +17,15 @@
 
   updateHeroScale();
   window.addEventListener('resize', updateHeroScale, { passive: true });
-
   if (heroFrame && 'ResizeObserver' in window) {
-    const ro = new ResizeObserver(updateHeroScale);
-    ro.observe(heroFrame);
+    new ResizeObserver(updateHeroScale).observe(heroFrame);
   }
 
   document.addEventListener('DOMContentLoaded', () => {
     const prefersMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
     const hasFinePointer = window.matchMedia('(pointer: fine)').matches;
 
-    // 2. Parallax suave com o movimento do mouse na Capa (apenas desktop com ponteiro fino)
+    // 2. Parallax suave com o movimento do mouse na Capa (desktop com ponteiro fino)
     const parallaxLayers = Array.from(document.querySelectorAll('[data-parallax-depth]'));
     if (heroFrame && parallaxLayers.length > 0 && prefersMotion && hasFinePointer) {
       heroFrame.addEventListener('pointermove', (event) => {
@@ -86,7 +84,22 @@
     }
     window.addEventListener('resize', ensureInfiniteMarquee, { passive: true });
 
-    // 4. Fallback da barra de progresso de rolagem para navegadores sem animation-timeline: scroll()
+    // 4. Filtro de Formação & Certificações do LinkedIn
+    const certTabs = Array.from(document.querySelectorAll('[data-cert-filter]'));
+    const certBoxes = Array.from(document.querySelectorAll('[data-cert-cat]'));
+    certTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        certTabs.forEach((t) => t.classList.remove('is-active'));
+        tab.classList.add('is-active');
+        const filter = tab.getAttribute('data-cert-filter');
+        certBoxes.forEach((box) => {
+          const cats = box.getAttribute('data-cert-cat') || '';
+          box.classList.toggle('is-hidden', filter !== 'all' && !cats.includes(filter));
+        });
+      });
+    });
+
+    // 5. Fallback da barra de progresso de rolagem para navegadores sem animation-timeline: scroll()
     const scrollProgress = document.getElementById('scroll-progress');
     if (scrollProgress && prefersMotion && !CSS.supports('animation-timeline', 'scroll()')) {
       const updateProgress = () => {
@@ -98,7 +111,7 @@
       window.addEventListener('scroll', updateProgress, { passive: true });
     }
 
-    // 5. Fallback de Scroll-Reveal via IntersectionObserver quando view() não é suportado
+    // 6. Fallback de Scroll-Reveal via IntersectionObserver quando view() não é suportado
     if (
       prefersMotion &&
       !CSS.supports('(animation-timeline: view()) and (animation-range: entry)')
@@ -121,7 +134,7 @@
       revealEls.forEach((el) => revealObserver.observe(el));
     }
 
-    // 6. Estado do cabeçalho ao rolar + Scroll-Spy de seção ativa
+    // 7. Estado do cabeçalho ao rolar + Scroll-Spy de seção ativa
     const siteHeader = document.getElementById('site-header');
     const navLinks = Array.from(document.querySelectorAll('[data-nav-link]'));
     const watchedSections = navLinks
@@ -153,7 +166,7 @@
       watchedSections.forEach((sec) => spyObserver.observe(sec));
     }
 
-    // 7. Menu mobile acessível (Escape, clique fora e redimensionamento)
+    // 8. Menu mobile acessível (Escape, clique fora e redimensionamento)
     const navToggle = document.getElementById('nav-toggle');
     const navToggleLabel = navToggle ? navToggle.querySelector('.nav-toggle-label') : null;
     const primaryNav = document.getElementById('primary-nav');
@@ -197,7 +210,7 @@
       window.addEventListener(
         'resize',
         () => {
-          if (window.innerWidth > 860 && primaryNav.classList.contains('is-open')) {
+          if (window.innerWidth > 960 && primaryNav.classList.contains('is-open')) {
             setMenuOpen(false);
           }
         },
@@ -205,46 +218,64 @@
       );
     }
 
-    // 8. Lightbox nativo (<dialog closedby="any">) com fallback obrigatório de backdrop
+    // 9. Lightbox nativo (<dialog closedby="any">) com contador e navegação ← / →
     const dialog = document.getElementById('image-lightbox');
     const lightboxImg = document.getElementById('lightbox-img');
     const lightboxTitle = document.getElementById('lightbox-title');
-    const zoomButtons = document.querySelectorAll('.media-zoom-btn');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+    const prevBtn = document.getElementById('lightbox-prev');
+    const nextBtn = document.getElementById('lightbox-next');
+    const zoomButtons = Array.from(document.querySelectorAll('.media-zoom-btn[data-lightbox-src]'));
 
-    if (dialog && lightboxImg && lightboxTitle) {
-      zoomButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const src = btn.getAttribute('data-lightbox-src');
-          const title = btn.getAttribute('data-lightbox-title') || 'Visualização do Projeto';
-          const img = btn.querySelector('img');
-          const alt = img ? img.getAttribute('alt') : title;
+    let currentIdx = 0;
+    const showLightboxAt = (index) => {
+      if (!dialog || !lightboxImg || !lightboxTitle || zoomButtons.length === 0) return;
+      currentIdx = (index + zoomButtons.length) % zoomButtons.length;
+      const btn = zoomButtons[currentIdx];
+      const src = btn.getAttribute('data-lightbox-src');
+      const title = btn.getAttribute('data-lightbox-title') || 'Visualização do Projeto';
+      const img = btn.querySelector('img');
+      const alt = img ? img.getAttribute('alt') : title;
 
-          if (src) {
-            lightboxImg.setAttribute('src', src);
-            lightboxImg.setAttribute('alt', alt || title);
-            lightboxTitle.textContent = title;
-            dialog.showModal();
-          }
-        });
+      if (src) {
+        lightboxImg.setAttribute('src', src);
+        lightboxImg.setAttribute('alt', alt || title);
+        lightboxTitle.textContent = title;
+        if (lightboxCounter) {
+          lightboxCounter.textContent = `${String(currentIdx + 1).padStart(2, '0')} / ${String(zoomButtons.length).padStart(2, '0')}`;
+        }
+        if (!dialog.open) dialog.showModal();
+      }
+    };
+
+    if (dialog && zoomButtons.length > 0) {
+      zoomButtons.forEach((btn, idx) => {
+        btn.addEventListener('click', () => showLightboxAt(idx));
+      });
+      if (prevBtn) prevBtn.addEventListener('click', () => showLightboxAt(currentIdx - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => showLightboxAt(currentIdx + 1));
+
+      document.addEventListener('keydown', (event) => {
+        if (!dialog.open) return;
+        if (event.key === 'ArrowLeft') showLightboxAt(currentIdx - 1);
+        if (event.key === 'ArrowRight') showLightboxAt(currentIdx + 1);
       });
 
       if (!('closedBy' in HTMLDialogElement.prototype)) {
         dialog.addEventListener('click', (event) => {
           if (event.target !== dialog) return;
           const rect = dialog.getBoundingClientRect();
-          const isDialogContent = (
+          const inside =
             rect.top <= event.clientY &&
             event.clientY <= rect.top + rect.height &&
             rect.left <= event.clientX &&
-            event.clientX <= rect.left + rect.width
-          );
-          if (isDialogContent) return;
-          dialog.close();
+            event.clientX <= rect.left + rect.width;
+          if (!inside) dialog.close();
         });
       }
     }
 
-    // 9. Coordenação dos 3 vídeos Reels (reproduzir um pausa os outros)
+    // 10. Coordenação dos 3 vídeos Reels (reproduzir um pausa os outros)
     const videos = Array.from(document.querySelectorAll('.canva-reel-video'));
     videos.forEach((video, idx) => {
       video.addEventListener('play', () => {
