@@ -210,7 +210,7 @@
       window.addEventListener(
         'resize',
         () => {
-          if (window.innerWidth > 960 && primaryNav.classList.contains('is-open')) {
+          if (window.innerWidth > 1080 && primaryNav.classList.contains('is-open')) {
             setMenuOpen(false);
           }
         },
