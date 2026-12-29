@@ -222,15 +222,36 @@
 
     @media (max-width: 960px) {
       .index-layout, .bento-grid, .certs-band, .v2-videos-grid, .v2-cta-grid { grid-template-columns: 1fr; }
-      .style-rail { position: static; flex-direction: row; flex-wrap: wrap; }
-      .index-row { grid-template-columns: 1fr auto; }
+      .style-rail { position: static; flex-direction: row; flex-wrap: wrap; gap: 0.45rem; }
+      .rail-label { flex-basis: 100%; margin-block-end: 0.15rem; }
+      .rail-btn { gap: 0.45rem; border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 0.42rem 0.78rem; font-size: 0.78rem; }
+      .index-row { grid-template-columns: 1fr auto; gap: 0.45rem 0.75rem; }
       .row-desc { grid-column: 1 / -1; }
+      .glow-badge { justify-self: start; }
       .floating-preview { display: none; }
       .v2-nav-links { display: none; }
     }
+    @media (max-width: 780px) {
+      .v2-header-inner { gap: 0.5rem; }
+      .v2-logo { font-size: 1.65rem; white-space: nowrap; }
+      .v2-actions { gap: 0.4rem; flex-shrink: 0; }
+      .theme-btn, .v2-hire { white-space: nowrap; padding: 0.38rem 0.7rem; font-size: 0.72rem; }
+      .fanned-deck {
+        justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory;
+        gap: 0.75rem; padding: 0.5rem 0.25rem 1.15rem; scrollbar-width: thin;
+      }
+      .fan-card {
+        flex: 0 0 68%; inline-size: auto; margin-inline: 0; transform: none;
+        scroll-snap-align: center;
+      }
+      .fan-card:hover { transform: translateY(-4px); }
+      .surprise-pill { position: static; display: inline-flex; margin: 0.75rem auto 0; box-shadow: none; }
+      .v2-cta-photo { max-inline-size: 220px; }
+      .v2-cta-photo img { aspect-ratio: 4 / 5; }
+      .v2-cta-star { inset-block-end: -1rem; inset-inline-start: -1rem; inline-size: 5rem; block-size: 5rem; }
+    }
     @media (max-width: 640px) {
       .cert-grid-v2 { grid-template-columns: 1fr; }
-      .fan-card { inline-size: 120px; margin-inline: -1.1rem; }
     }
   </style>
 </head>
@@ -297,17 +318,17 @@
         <button type="button" class="fan-card fan-1" data-open-img="/assets/media/updates/foto-cobertura-cejusc.jpg" data-open-title="Cobertura Documental · CEJUSC">
           <img src="/assets/media/updates/foto-cobertura-cejusc.jpg" alt="Cobertura CEJUSC"><span>Cobertura CEJUSC</span>
         </button>
-        <button type="button" class="fan-card fan-2" data-open-img="/assets/media/updates/frutuoso-linkedin-home.png" data-open-title="Frutuoso Advocacia — LinkedIn Corporativo (3,3 mil seg.)">
-          <img src="/assets/media/updates/frutuoso-linkedin-home.png" alt="LinkedIn Frutuoso"><span>LinkedIn · 3,3 mil</span>
+        <button type="button" class="fan-card fan-2" data-open-img="/assets/media/updates/linkedin-pensao.png" data-open-title="LinkedIn Frutuoso — Pensão Alimentícia (7 páginas)">
+          <img src="/assets/media/updates/linkedin-pensao.png" alt="Carrossel Pensão Alimentícia LinkedIn"><span>LinkedIn · 7 págs</span>
         </button>
-        <button type="button" class="fan-card fan-3" data-open-img="/assets/media/updates/frutuoso-feed-2026.jpg" data-open-title="Frutuoso Advocacia — Novo Feed 2026 (149 mil views)">
-          <img src="/assets/media/updates/frutuoso-feed-2026.jpg" alt="Novo Feed Frutuoso 2026"><span>Frutuoso · 149k Views</span>
+        <button type="button" class="fan-card fan-3" data-open-img="/assets/media/updates/frutuoso-feed-2026-v2.jpg" data-open-title="Frutuoso Advocacia — Novo Feed Direito da Saúde">
+          <img src="/assets/media/updates/frutuoso-feed-2026-v2.jpg" alt="Novo Feed Frutuoso Direito da Saúde"><span>Frutuoso · Saúde</span>
         </button>
         <button type="button" class="fan-card fan-4" data-open-img="/assets/media/updates/auditorio-post-cadeira.png" data-open-title="Auditório Frutuoso — Seu evento merece um lugar à altura">
           <img src="/assets/media/updates/auditorio-post-cadeira.png" alt="Auditório Frutuoso"><span>@auditoriofrutuosorecife</span>
         </button>
-        <button type="button" class="fan-card fan-5" data-open-img="/assets/media/updates/foto-captacao-caixa.jpg" data-open-title="Captação em Campo · Microfone Sem Fio">
-          <img src="/assets/media/updates/foto-captacao-caixa.jpg" alt="Captação em campo"><span>Captação em Campo</span>
+        <button type="button" class="fan-card fan-5" data-open-img="/assets/media/updates/foto-autoral-1.jpg" data-open-title="Fotografia Autoral · Palestra Auditório Frutuoso">
+          <img src="/assets/media/updates/foto-autoral-1.jpg" alt="Fotografia Autoral Palestra"><span>Fotografia Autoral</span>
         </button>
       </div>
     </div>
@@ -318,9 +339,9 @@
     <div class="wrap index-layout">
       <aside class="style-rail">
         <span class="rail-label">Filtrar Frentes</span>
-        <button type="button" class="rail-btn is-active" data-rail="all"><span>Todas</span><span>09</span></button>
-        <button type="button" class="rail-btn" data-rail="frutuoso"><span>Frutuoso (IG/LI/Aud)</span><span>04</span></button>
-        <button type="button" class="rail-btn" data-rail="foto"><span>Fotografia Autoral</span><span>02</span></button>
+        <button type="button" class="rail-btn is-active" data-rail="all"><span>Todas</span><span>13</span></button>
+        <button type="button" class="rail-btn" data-rail="frutuoso"><span>Frutuoso (IG/LI/Aud)</span><span>05</span></button>
+        <button type="button" class="rail-btn" data-rail="foto"><span>Fotografia Autoral</span><span>05</span></button>
         <button type="button" class="rail-btn" data-rail="marcas"><span>Outras Marcas</span><span>03</span></button>
       </aside>
 
@@ -334,22 +355,34 @@
         </div>
 
         <div class="index-rows" id="index-rows">
-          <div class="index-row" data-group="frutuoso" data-preview="/assets/media/updates/frutuoso-feed-2026.jpg" data-title="Frutuoso Advocacia — Instagram Direito da Saúde (2026)">
-            <span class="row-name">Frutuoso · Instagram Saúde 2026</span>
-            <span class="row-desc">Redesign editorial, Direito da Saúde Wrapped 2026 e Reels comerciais</span>
-            <span class="glow-badge is-hot">🔥 149k views</span>
+          <div class="index-row" data-group="frutuoso" data-preview="/assets/media/updates/frutuoso-feed-2026-v2.jpg" data-title="Frutuoso Advocacia — Instagram Direito da Saúde">
+            <span class="row-name">Frutuoso · Instagram Direito da Saúde</span>
+            <span class="row-desc">Redesign editorial limpo, carrosséis jurídicos acessíveis e Reels comerciais</span>
+            <span class="glow-badge is-hot">Feed 2026</span>
             <span class="row-arrow">↗</span>
           </div>
-          <div class="index-row" data-group="frutuoso" data-preview="/assets/media/updates/frutuoso-linkedin-home.png" data-title="Frutuoso Advocacia — LinkedIn Corporativo (3,3 mil seguidores)">
-            <span class="row-name">Frutuoso · LinkedIn Corporativo</span>
-            <span class="row-desc">Gestão da página oficial, autoridade jurídica e cultura interna</span>
-            <span class="glow-badge">3,3 mil seg.</span>
+          <div class="index-row" data-group="frutuoso" data-preview="/assets/media/updates/linkedin-pensao.png" data-title="LinkedIn Frutuoso — Pensão Alimentícia (7 páginas)">
+            <span class="row-name">LinkedIn · Pensão Alimentícia</span>
+            <span class="row-desc">Carrossel educativo de 7 páginas para os 3,3 mil seguidores da Frutuoso</span>
+            <span class="glow-badge">7 páginas</span>
             <span class="row-arrow">↗</span>
           </div>
-          <div class="index-row" data-group="frutuoso" data-preview="/assets/media/updates/frutuoso-linkedin-posts.png" data-title="Frutuoso · Carrossel Retrospectiva 2026 (LinkedIn)">
-            <span class="row-name">Frutuoso · Retrospectiva 2026</span>
-            <span class="row-desc">Carrossel documental de 13 páginas no LinkedIn corporativo</span>
-            <span class="glow-badge">13 páginas</span>
+          <div class="index-row" data-group="frutuoso" data-preview="/assets/media/updates/linkedin-padrao.png" data-title="LinkedIn Frutuoso — Padrão Frutuoso (6 páginas)">
+            <span class="row-name">LinkedIn · Padrão Frutuoso</span>
+            <span class="row-desc">Carrossel institucional "Nada por aqui acontece por acaso" (6 páginas)</span>
+            <span class="glow-badge">6 páginas</span>
+            <span class="row-arrow">↗</span>
+          </div>
+          <div class="index-row" data-group="frutuoso" data-preview="/assets/media/updates/linkedin-tbt.png" data-title="LinkedIn Frutuoso — TBT Frutuoso (5 páginas)">
+            <span class="row-name">LinkedIn · TBT Frutuoso</span>
+            <span class="row-desc">Carrossel de cultura organizacional e bastidores da equipe (5 páginas)</span>
+            <span class="glow-badge">5 páginas</span>
+            <span class="row-arrow">↗</span>
+          </div>
+          <div class="index-row" data-group="frutuoso" data-preview="/assets/media/updates/claude-auditorio-carrossel.jpg" data-title="Carrossel criado com Claude — Auditório Frutuoso (Agenda Aberta)">
+            <span class="row-name">Auditório · Carrossel criado com Claude</span>
+            <span class="row-desc">Série de 4 lâminas criada com Claude ("Tem um lugar em que as palavras ficam mais fortes")</span>
+            <span class="glow-badge is-hot">Claude IA</span>
             <span class="row-arrow">↗</span>
           </div>
           <div class="index-row" data-group="frutuoso" data-preview="/assets/media/updates/auditorio-perfil.png?v=2" data-title="Auditório Frutuoso (@auditoriofrutuosorecife)">
@@ -364,10 +397,28 @@
             <span class="glow-badge">Foto Autoral</span>
             <span class="row-arrow">↗</span>
           </div>
-          <div class="index-row" data-group="foto" data-preview="/assets/media/updates/foto-captacao-caixa.jpg" data-title="Captação em Campo · Entrevista com Microfone Sem Fio">
-            <span class="row-name">Captação Externa · Bastidores</span>
-            <span class="row-desc">Direção de cena e captação móvel com microfone sem fio</span>
-            <span class="glow-badge">Captação</span>
+          <div class="index-row" data-group="foto" data-preview="/assets/media/updates/foto-autoral-1.jpg" data-title="Fotografia Autoral — Palestra Auditório Frutuoso">
+            <span class="row-name">Fotografia · Palestra no Auditório</span>
+            <span class="row-desc">Registro editorial de palestrante com direção de luz e microfone de lapela</span>
+            <span class="glow-badge">Foto Autoral</span>
+            <span class="row-arrow">↗</span>
+          </div>
+          <div class="index-row" data-group="foto" data-preview="/assets/media/updates/foto-autoral-2.jpg" data-title="Fotografia Autoral — Retrato Editorial na Plateia">
+            <span class="row-name">Fotografia · Retratos na Plateia</span>
+            <span class="row-desc">Close documental em evento corporativo com profundidade de campo</span>
+            <span class="glow-badge">Foto Autoral</span>
+            <span class="row-arrow">↗</span>
+          </div>
+          <div class="index-row" data-group="foto" data-preview="/assets/media/updates/foto-autoral-3.jpg" data-title="Fotografia Autoral — Bastidores &amp; Cultura">
+            <span class="row-name">Fotografia · Bastidores &amp; Troca</span>
+            <span class="row-desc">Registros espontâneos de interação e sorrisos em encontro da equipe</span>
+            <span class="glow-badge">Foto Autoral</span>
+            <span class="row-arrow">↗</span>
+          </div>
+          <div class="index-row" data-group="foto" data-preview="/assets/media/updates/foto-autoral-4.jpg" data-title="Fotografia Autoral — Rotina Jurídica &amp; Captação">
+            <span class="row-name">Fotografia · Rotina Jurídica</span>
+            <span class="row-desc">Registro institucional real da equipe em trabalho de campo</span>
+            <span class="glow-badge">Foto Autoral</span>
             <span class="row-arrow">↗</span>
           </div>
           <div class="index-row" data-group="marcas" data-preview="/assets/media/projeto2-lins-cosmetics-grid.jpg" data-title="Lins Cosmetics — Fotografia &amp; Feed">
@@ -426,8 +477,10 @@
         <article class="bento-card is-maroon">
           <span class="glow-badge" style="align-self:start;">✦ Diferencial 2026 · Claude</span>
           <h3>AUTOMATIZEI MEU TRABALHO &amp; VÍDEOS COM CLAUDE</h3>
-          <p>Automatizei meu fluxo de Social Media e minha edição de vídeo usando <strong>Claude (IA)</strong> — de pautas e roteiros até cortes, legendagem e entregas recorrentes, ganhando escala sem perder o olhar humano.</p>
-          <p style="font-size:0.82rem;color:var(--champagne);"><strong>Na prática:</strong> gestão simultânea de Instagram Direito da Saúde, LinkedIn Corporativo, @auditoriofrutuosorecife e Reels com ritmo ágil.</p>
+          <p>Automatizei meu fluxo de Social Media e minha edição de vídeo usando <strong>Claude (IA)</strong> — de carrosséis completos e roteiros até cortes, legendagem e entregas recorrentes, ganhando escala sem perder o olhar humano.</p>
+          <button type="button" style="border:1px solid rgba(255,240,203,0.4);border-radius:0.65rem;overflow:clip;padding:0;background:#0c1438;" data-open-img="/assets/media/updates/claude-auditorio-carrossel.jpg" data-open-title="Carrossel criado com Claude — Auditório Frutuoso">
+            <img src="/assets/media/updates/claude-auditorio-carrossel.jpg" alt="Carrossel criado com Claude para o Auditório Frutuoso">
+          </button>
         </article>
         <article class="bento-card">
           <div class="bento-photo"><img src="/assets/media/updates/auditorio-post-cadeira.png" alt="Auditório Frutuoso Cadeira"></div>

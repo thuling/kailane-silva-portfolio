@@ -164,10 +164,11 @@
     .phone-screen video { inline-size: 100%; block-size: 100%; object-fit: cover; }
     .phone-bezel { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: 2; pointer-events: none; }
 
-    /* Fotografia & Cobertura em Campo */
+    /* Fotografia & Cobertura em Campo (6 fotos autorais em grade limpa) */
     .photo-sec { padding-block: clamp(2.25rem, 3.8vw, 3.5rem); }
-    .photo-duo { margin-block-start: 1.35rem; display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 1.25rem; align-items: stretch; }
-    .photo-duo .zoom-btn img { block-size: 100%; max-block-size: 460px; object-fit: cover; object-position: center 22%; }
+    .photo-grid-6 { margin-block-start: 1.35rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .photo-grid-6 .zoom-btn { aspect-ratio: 4 / 3; }
+    .photo-grid-6 .zoom-btn img { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center 22%; }
 
     /* Demais cases (Lins, Ceress, Momentur) + CTA Final */
     .p2-grid { padding-block: clamp(2.25rem, 3.8vw, 3.5rem); display: grid; grid-template-columns: minmax(280px, 4.6fr) minmax(320px, 7.4fr); gap: 2.5rem; align-items: center; }
@@ -185,12 +186,17 @@
     .deck-btn { padding: 0.42rem 0.9rem; border-radius: 999px; border: 1px solid rgba(223,216,178,0.4); background: rgba(255,255,255,0.08); color: var(--star-cream); font-size: 0.78rem; font-weight: 700; }
 
     @media (max-width: 960px) {
-      .split, .split-rev, .triptych, .claude-grid, .p1-grid, .frutuoso-extra, .video-grid, .photo-duo, .p2-grid, .p4-grid, .cta-grid { grid-template-columns: 1fr; }
+      .split, .split-rev, .claude-grid, .p1-grid, .frutuoso-extra, .video-grid, .p2-grid, .p4-grid, .cta-grid { grid-template-columns: 1fr; }
+      .photo-grid-6 { grid-template-columns: repeat(2, 1fr); gap: 0.7rem; }
+      .triptych { grid-template-columns: repeat(2, 1fr); }
+      .trip-center { grid-column: 1 / -1; grid-row: 1; }
+      .trip-photo { grid-row: 2; }
+      .trip-photo img { max-block-size: 240px; aspect-ratio: 4 / 5; }
       .video-col { padding-inline-end: 0; border-inline-end: 0; padding-block-end: 1rem; border-block-end: 2px solid rgba(255,240,203,0.3); }
       .claude-cards { grid-template-columns: 1fr; }
       .nav-toggle { display: inline-flex; }
       .orig-nav {
-        position: fixed; inset-block-start: 3.9rem; inset-inline: 0;
+        position: fixed; inset-block-start: calc(3.9rem + env(safe-area-inset-top, 0px)); inset-inline: 0;
         background: rgba(54, 7, 4, 0.98); padding: 1.15rem 1.25rem;
         border-block-end: 1px solid rgba(223,216,178,0.28);
         flex-direction: column; align-items: stretch; gap: 0.55rem; display: none;
@@ -200,9 +206,23 @@
       .orig-cta { text-align: center; }
     }
     @media (max-width: 640px) {
-      .cert-grid, .tiles-3, .extra-shots-3 { grid-template-columns: 1fr; }
+      .split-photo img { max-block-size: 340px; }
+      .tiles-3 { grid-template-columns: repeat(3, 1fr); gap: 0.45rem; }
+      .tile { padding: 0.65rem 0.55rem; }
+      .tile strong { font-size: 1.5rem; }
+      .tile span { font-size: 0.68rem; line-height: 1.25; display: block; }
+      .cert-grid { grid-template-columns: 1fr; }
+      .extra-shots-3 {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0.65rem;
+        padding-block-end: 0.5rem; scrollbar-width: thin;
+      }
+      .extra-shots-3 .zoom-btn { flex: 0 0 68%; scroll-snap-align: center; }
       .phones-3 { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 1rem; padding-block-end: 0.75rem; }
       .phone-frame { flex: 0 0 74%; scroll-snap-align: center; }
+      .cta-photo { max-inline-size: 220px; }
+      .cta-photo img { aspect-ratio: 4 / 5; }
+      .cta-star { inset-block-end: -1rem; inset-inline-start: -1rem; inline-size: 5rem; block-size: 5rem; }
+      .btn-li { inline-size: 100%; justify-content: center; }
     }
   </style>
 </head>
@@ -342,6 +362,12 @@
         <div class="claude-card"><strong>Escala com Qualidade</strong><p>Menos tempo em tarefas operacionais repetitivas e mais energia em direção criativa, fotografia e conversão comercial.</p></div>
       </div>
     </div>
+    <div class="wrap" style="margin-block-start:1.35rem;">
+      <button type="button" class="zoom-btn" data-zoom="/assets/media/updates/claude-auditorio-carrossel.jpg" data-title="Carrossel criado com Claude — Auditório Frutuoso (Agenda Aberta para Janeiro)">
+        <img src="/assets/media/updates/claude-auditorio-carrossel.jpg" alt="Carrossel de 4 lâminas criado com Claude para o Auditório Frutuoso — Tem um lugar em que as palavras ficam mais fortes">
+        <span class="zoom-pill">Carrossel criado com Claude · Ampliar ↗</span>
+      </button>
+    </div>
   </section>
 
   <!-- 5. PROJETO 01 — FRUTUOSO ADVOCACIA (Antes × Novo Feed 2026 + LinkedIn + Auditório) -->
@@ -370,8 +396,8 @@
           </div>
           <div class="ba-col">
             <span class="ba-label">DEPOIS · 2026</span>
-            <button type="button" class="zoom-btn" style="border-color:var(--star-cream);" data-zoom="/assets/media/updates/frutuoso-feed-2026.jpg" data-title="Projeto 01 — Novo Feed Frutuoso 2026 (149 mil views)">
-              <img src="/assets/media/updates/frutuoso-feed-2026.jpg" alt="Novo Feed Frutuoso 2026">
+            <button type="button" class="zoom-btn" style="border-color:var(--star-cream);" data-zoom="/assets/media/updates/frutuoso-feed-2026-v2.jpg" data-title="Projeto 01 — Novo Feed Frutuoso Direito da Saúde">
+              <img src="/assets/media/updates/frutuoso-feed-2026-v2.jpg" alt="Novo Feed Frutuoso Direito da Saúde">
               <span class="zoom-pill">Ampliar ↗</span>
             </button>
           </div>
@@ -383,17 +409,25 @@
         <div class="extra-card">
           <div class="extra-head">
             <h3>LINKEDIN CORPORATIVO</h3>
-            <span class="extra-badge">3,3 mil seguidores · B2B</span>
+            <span class="extra-badge">3,3 mil seguidores · Carrosséis</span>
           </div>
-          <p style="font-size:0.9rem;color:rgba(253,249,233,0.88);line-height:1.5;">Gestão da página oficial da Frutuoso Advocacia com posicionamento dos 16 anos do escritório, cultura de equipe e carrosséis como a <em>Retrospectiva Frutuoso 2026 (13 páginas)</em>.</p>
+          <p style="font-size:0.9rem;color:rgba(253,249,233,0.88);line-height:1.5;">Gestão e criação editorial dos carrosséis no LinkedIn da Frutuoso Advocacia: <em>Pensão Alimentícia (7 págs.)</em>, <em>Padrão Frutuoso (6 págs.)</em> e <em>TBT Frutuoso (5 págs.)</em>.</p>
           <div class="extra-shots">
-            <button type="button" class="zoom-btn" data-zoom="/assets/media/updates/frutuoso-linkedin-home.png" data-title="Frutuoso Advocacia — LinkedIn Corporativo">
-              <img src="/assets/media/updates/frutuoso-linkedin-home.png" alt="LinkedIn Frutuoso Home">
-              <span class="zoom-pill">Página ↗</span>
+            <button type="button" class="zoom-btn" data-zoom="/assets/media/updates/linkedin-pensao.png" data-title="LinkedIn Frutuoso — Pensão Alimentícia (7 páginas)">
+              <img src="/assets/media/updates/linkedin-pensao.png" alt="Carrossel Pensão Alimentícia LinkedIn">
+              <span class="zoom-pill">Pensão · 7 págs ↗</span>
             </button>
-            <button type="button" class="zoom-btn" data-zoom="/assets/media/updates/frutuoso-linkedin-posts.png" data-title="Frutuoso Advocacia — Retrospectiva 2026 (LinkedIn)">
-              <img src="/assets/media/updates/frutuoso-linkedin-posts.png" alt="LinkedIn Frutuoso Posts">
-              <span class="zoom-pill">Carrossel ↗</span>
+            <button type="button" class="zoom-btn" data-zoom="/assets/media/updates/linkedin-padrao.png" data-title="LinkedIn Frutuoso — Padrão Frutuoso (6 páginas)">
+              <img src="/assets/media/updates/linkedin-padrao.png" alt="Carrossel Padrão Frutuoso LinkedIn">
+              <span class="zoom-pill">Padrão · 6 págs ↗</span>
+            </button>
+            <button type="button" class="zoom-btn" data-zoom="/assets/media/updates/linkedin-tbt.png" data-title="LinkedIn Frutuoso — TBT Frutuoso (5 páginas)">
+              <img src="/assets/media/updates/linkedin-tbt.png" alt="Carrossel TBT Frutuoso LinkedIn">
+              <span class="zoom-pill">TBT · 5 págs ↗</span>
+            </button>
+            <button type="button" class="zoom-btn" data-zoom="/assets/media/updates/frutuoso-linkedin-home.png" data-title="LinkedIn Frutuoso — Página Corporativa (3,3 mil seguidores)">
+              <img src="/assets/media/updates/frutuoso-linkedin-home.png" alt="LinkedIn Frutuoso Página Corporativa">
+              <span class="zoom-pill">Página · 3,3 mil ↗</span>
             </button>
           </div>
         </div>
@@ -456,19 +490,35 @@
     </div>
   </section>
 
-  <!-- 7. NOVA SEÇÃO: FOTOGRAFIA AUTORAL & COBERTURA EM CAMPO -->
+  <!-- 7. FOTOGRAFIA AUTORAL & COBERTURA EM CAMPO (6 FOTOS REAIS) -->
   <section id="fotografia" class="sec-black photo-sec">
     <div class="wrap">
       <span class="kicker kicker-light">FOTOGRAFIA AUTORAL &amp; COBERTURA DE EVENTOS</span>
       <h2 class="cond-title">CLICKS EM CAMPO</h2>
-      <div class="photo-duo">
+      <div class="photo-grid-6">
         <button type="button" class="zoom-btn" data-zoom="/assets/media/updates/foto-cobertura-cejusc.jpg" data-title="Fotografia Autoral — Cobertura Documental no CEJUSC">
           <img src="/assets/media/updates/foto-cobertura-cejusc.jpg" alt="Cobertura fotográfica CEJUSC">
-          <span class="zoom-pill">Cobertura CEJUSC · Ampliar ↗</span>
+          <span class="zoom-pill">CEJUSC ↗</span>
+        </button>
+        <button type="button" class="zoom-btn" data-zoom="/assets/media/updates/foto-autoral-1.jpg" data-title="Fotografia Autoral — Palestra no Auditório Frutuoso">
+          <img src="/assets/media/updates/foto-autoral-1.jpg" alt="Palestra no Auditório Frutuoso">
+          <span class="zoom-pill">Palestra ↗</span>
+        </button>
+        <button type="button" class="zoom-btn" data-zoom="/assets/media/updates/foto-autoral-4.jpg" data-title="Fotografia Autoral — Cobertura Corporativa em Audiência">
+          <img src="/assets/media/updates/foto-autoral-4.jpg" alt="Cobertura corporativa em mesa de trabalho">
+          <span class="zoom-pill">Corporativo ↗</span>
+        </button>
+        <button type="button" class="zoom-btn" data-zoom="/assets/media/updates/foto-autoral-3.jpg" data-title="Fotografia Autoral — Bastidores &amp; Troca em Evento">
+          <img src="/assets/media/updates/foto-autoral-3.jpg" alt="Bastidores e sorrisos em evento corporativo">
+          <span class="zoom-pill">Evento ↗</span>
+        </button>
+        <button type="button" class="zoom-btn" data-zoom="/assets/media/updates/foto-autoral-2.jpg" data-title="Fotografia Autoral — Retrato Editorial na Plateia">
+          <img src="/assets/media/updates/foto-autoral-2.jpg" alt="Retrato editorial na plateia">
+          <span class="zoom-pill">Plateia ↗</span>
         </button>
         <button type="button" class="zoom-btn" data-zoom="/assets/media/updates/foto-captacao-caixa.jpg" data-title="Bastidores — Captação Externa com Microfone Sem Fio">
           <img src="/assets/media/updates/foto-captacao-caixa.jpg" alt="Captação em campo CAIXA">
-          <span class="zoom-pill">Captação em Campo · Ampliar ↗</span>
+          <span class="zoom-pill">Captação ↗</span>
         </button>
       </div>
     </div>

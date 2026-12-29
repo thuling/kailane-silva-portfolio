@@ -85,10 +85,12 @@ ul, ol { list-style: none; }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-block-start: calc(4.25rem + env(safe-area-inset-top, 0px));
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 body { min-block-size: 100dvh; overflow-wrap: break-word; }
+main > section, body > section { overflow-x: clip; }
 h1, h2, h3 { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 
@@ -282,20 +284,41 @@ p, li { text-wrap: pretty; }
 }
 
 @media (max-width: 780px) {
-  .hero-canvas-frame { aspect-ratio: auto; min-block-size: clamp(440px, 130vw, 560px); }
-  .hero-canvas { position: relative; inline-size: 100%; block-size: clamp(440px, 130vw, 560px); transform: none; }
+  .hero-canvas-frame { aspect-ratio: auto; min-block-size: clamp(440px, 132vw, 580px); }
+  .hero-canvas { position: relative; inline-size: 100%; block-size: clamp(440px, 132vw, 580px); transform: none; overflow: clip; }
   .hero-bg-1 { inset-block: 0; inset-inline-start: 0; inline-size: 33.6%; block-size: 100%; }
   .hero-bg-2 { inset-block: 0; inset-inline-start: 33.3%; inline-size: 33.5%; block-size: 100%; }
   .hero-bg-3 { inset-block: 0; inset-inline-start: 66.5%; inline-size: 33.6%; block-size: 100%; }
-  .hero-bg-1 > img, .hero-bg-2 > img, .hero-bg-3 > img { position: static; inline-size: 100%; block-size: 100%; max-inline-size: 100%; object-fit: cover; }
-  .hero-dark-overlay { inset: 0; inline-size: 100%; block-size: 100%; opacity: 1; background: linear-gradient(180deg, rgba(0,0,0,0.72), rgba(0,0,0,0.84)); }
-  .hero-word-portfolio { inset-block-start: clamp(1.4rem, 5.5vw, 2.6rem); inset-inline: 0; inline-size: 100%; block-size: auto; }
-  .hero-word-portfolio-inner { position: static; inline-size: 100%; block-size: auto; transform: none; font-size: clamp(4rem, 21.5vw, 8rem); line-height: 0.82; }
-  .hero-cutout-box { inset-block-start: clamp(2.8rem, 14vw, 6rem); inset-block-end: 0; inset-inline: 0; inline-size: 100%; block-size: auto; display: flex; justify-content: center; }
-  .hero-cutout-box > img { position: relative; inset-block-start: clamp(-210px, -46vw, -148px); inset-inline-start: auto; inline-size: clamp(470px, 148vw, 660px); block-size: auto; max-inline-size: none; flex-shrink: 0; }
-  .hero-name-first { inset-block-start: auto; inset-block-end: 13%; inset-inline-start: 4%; inline-size: auto; block-size: auto; }
-  .hero-name-last { inset-block-start: auto; inset-block-end: 13%; inset-inline-start: auto; inset-inline-end: 5%; inline-size: auto; block-size: auto; }
-  .hero-name-first-inner, .hero-name-last-inner { position: static; inline-size: auto; block-size: auto; transform: none; font-size: clamp(2.7rem, 12vw, 4.8rem); line-height: 0.9; text-shadow: 0 4px 18px rgba(0,0,0,0.85); }
+  .hero-bg-1 > img, .hero-bg-2 > img, .hero-bg-3 > img { position: static; inline-size: 100%; block-size: 100%; max-inline-size: 100%; object-fit: cover; object-position: center; }
+  .hero-dark-overlay { inset: 0; inline-size: 100%; block-size: 100%; opacity: 1; background: linear-gradient(180deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.75) 58%, rgba(0,0,0,0.88) 100%); }
+  .hero-word-portfolio { inset-block-start: clamp(1.5rem, 6vw, 2.75rem); inset-inline: 0; inline-size: 100%; block-size: auto; padding-inline: 0.35rem; transform: none; }
+  .hero-word-portfolio-inner { position: static; inline-size: 100%; block-size: auto; transform: none; font-size: clamp(4.15rem, 21.8vw, 8.2rem); line-height: 0.82; text-align: center; }
+  .hero-cutout-box {
+    inset-block-start: clamp(2.85rem, 14vw, 6.1rem);
+    inset-block-end: 0;
+    inset-inline: 0;
+    inline-size: 100%;
+    block-size: auto;
+    transform: none;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: clip;
+  }
+  .hero-cutout-box > img {
+    position: relative;
+    inset-block-start: clamp(-210px, -46vw, -148px);
+    inset-inline-start: auto;
+    inline-size: clamp(470px, 148vw, 660px);
+    block-size: auto;
+    max-inline-size: none;
+    flex-shrink: 0;
+  }
+  .hero-name-first { inset-block-start: auto; inset-block-end: 13%; inset-inline-start: 4%; inline-size: auto; block-size: auto; transform: none; }
+  .hero-name-last { inset-block-start: auto; inset-block-end: 13%; inset-inline-start: auto; inset-inline-end: 5%; inline-size: auto; block-size: auto; transform: none; }
+  .hero-name-first-inner, .hero-name-last-inner { position: static; inline-size: auto; block-size: auto; transform: none; font-size: clamp(2.75rem, 12.2vw, 5rem); line-height: 0.9; text-shadow: 0 4px 18px rgba(0,0,0,0.85); }
   .hero-star-bl { inset-block-start: auto; inset-block-end: -3rem; inset-inline-start: -1.4rem; inline-size: 7rem; block-size: 7rem; }
   .hero-star-tr { inset-block-start: -3.4rem; inset-inline-start: auto; inset-inline-end: -1.8rem; inline-size: 7rem; block-size: 7rem; }
+  .marquee-bar { padding-block: 0.55rem; }
+  .marquee-group { font-size: 0.95rem; gap: 1.1rem; padding-inline-end: 1.1rem; }
 }

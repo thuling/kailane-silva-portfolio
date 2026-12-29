@@ -253,7 +253,7 @@
     @media (max-width: 780px) {
       .nav-toggle { display: inline-flex; }
       .v1-links {
-        position: fixed; inset-block-start: 3.9rem; inset-inline: 0;
+        position: fixed; inset-block-start: calc(3.9rem + env(safe-area-inset-top, 0px)); inset-inline: 0;
         background: rgba(54, 7, 4, 0.98); padding: 1.15rem 1.25rem;
         border-block-end: 1px solid rgba(223,216,178,0.28);
         flex-direction: column; align-items: stretch; gap: 0.55rem; display: none;
@@ -261,9 +261,22 @@
       .v1-links.is-open { display: flex; }
       .v1-links a { padding-block: 0.5rem; }
       .v1-cta-pill { text-align: center; }
+      .madlibs-bar { border-radius: 1rem; padding: 0.9rem 1rem; gap: 0.75rem; }
+      .v1-portrait-card img { max-block-size: 360px; }
+      .hub-tabs { flex-wrap: nowrap; overflow-x: auto; padding-block-end: 0.25rem; max-inline-size: 100%; }
+      .hub-tab { white-space: nowrap; flex-shrink: 0; font-size: 0.76rem; padding: 0.45rem 0.85rem; }
+      .v1-cta-photo { max-inline-size: 220px; }
+      .v1-cta-photo img { aspect-ratio: 4 / 5; }
+      .v1-cta-star { inset-block-end: -1rem; inset-inline-start: -1rem; inline-size: 5rem; block-size: 5rem; }
+      .v1-btn-li { inline-size: 100%; justify-content: center; }
     }
     @media (max-width: 640px) {
-      .gallery-grid, .cert-list, .v1-ai-pills, .tri-media { grid-template-columns: 1fr; }
+      .gallery-grid, .cert-list, .v1-ai-pills { grid-template-columns: 1fr; }
+      .tri-media {
+        display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 0.65rem;
+        padding-block-end: 0.5rem; scrollbar-width: thin;
+      }
+      .tri-media .shot-card { flex: 0 0 70%; scroll-snap-align: center; }
     }
   </style>
 </head>
@@ -352,14 +365,18 @@
           <div>
             <span class="v1-ai-badge">✦ Fluxo &amp; Vídeo Automatizados com Claude</span>
             <h3>TRABALHO &amp; VÍDEO AUTOMATIZADOS COM CLAUDE</h3>
-            <p>Automatizei minha rotina de Social Media e minha edição de vídeo usando Claude (IA) para produzir com mais velocidade, consistência e leitura estratégica.</p>
+            <p>Automatizei minha rotina de Social Media e minha edição de vídeo usando Claude (IA) — da criação de carrosséis completos até cortes e legendagem de Reels.</p>
           </div>
           <div class="v1-ai-pills">
             <div class="v1-ai-pill"><strong>01 · Pautas &amp; Roteiros no Claude</strong><span>Fluxos no Claude transformam temas jurídicos complexos em ganchos e roteiros claros.</span></div>
             <div class="v1-ai-pill"><strong>02 · Edição de Vídeo Automatizada</strong><span>Automação na edição de vídeo com Claude: decupagem, cortes de ritmo, legendas e entrega ágil de Reels.</span></div>
-            <div class="v1-ai-pill"><strong>03 · Operação Multicanal</strong><span>Rotinas automatizadas para gerir Instagram Saúde, LinkedIn e Auditório com constância.</span></div>
+            <div class="v1-ai-pill"><strong>03 · Carrosséis com Claude</strong><span>Direção criativa e geração de séries completas, como o carrossel do Auditório Frutuoso.</span></div>
             <div class="v1-ai-pill"><strong>04 · Inteligência &amp; Métricas</strong><span>Análise acelerada de performance e tendências com base em dados reais de mercado.</span></div>
           </div>
+          <button type="button" class="shot-card" data-deck-idx="19" style="grid-column:1 / -1;border-color:rgba(255,240,203,0.45);">
+            <span class="shot-label" style="background:var(--burgundy);">Peça criada com Claude · Auditório Frutuoso</span>
+            <img src="/assets/media/updates/claude-auditorio-carrossel.jpg" alt="Carrossel de 4 lâminas criado com Claude para o Auditório Frutuoso">
+          </button>
         </div>
       </div>
     </div>
@@ -420,7 +437,7 @@
             </button>
             <button type="button" class="shot-card" data-deck-idx="1" style="border-color:var(--star-cream);">
               <span class="shot-label" style="background:var(--burgundy);">Depois · Novo Feed 2026</span>
-              <img src="/assets/media/updates/frutuoso-feed-2026.jpg" alt="Novo Feed Frutuoso 2026 com 149 mil views">
+              <img src="/assets/media/updates/frutuoso-feed-2026-v2.jpg" alt="Novo Feed Frutuoso Direito da Saúde">
             </button>
           </div>
         </div>
@@ -428,22 +445,30 @@
         <!-- Aba 2: LinkedIn Corporativo Frutuoso -->
         <div class="hub-panel" data-panel="li">
           <div>
-            <p style="font-size:1rem;line-height:1.55;color:rgba(253,249,233,0.92);">Responsável pela gestão e produção editorial do <strong>LinkedIn corporativo da Frutuoso Advocacia</strong> — traduzindo a autoridade técnica dos 16 anos do escritório em carrosséis documentais, cultura interna e artigos jurídicos.</p>
+            <p style="font-size:1rem;line-height:1.55;color:rgba(253,249,233,0.92);">Responsável pela gestão e produção editorial do <strong>LinkedIn corporativo da Frutuoso Advocacia</strong> — criando carrosséis estratégicos de Direito de Família, cultura e bastidores para os 3,3 mil seguidores da marca.</p>
             <div class="hub-stats">
               <div class="hub-stat"><strong>3,3 mil</strong><span>Seguidores B2B</span></div>
-              <div class="hub-stat"><strong>13 págs.</strong><span>Carrossel Retrospectiva 2026</span></div>
-              <div class="hub-stat"><strong>16 anos</strong><span>Posicionamento institucional</span></div>
+              <div class="hub-stat"><strong>7 págs.</strong><span>Carrossel Pensão Alimentícia</span></div>
+              <div class="hub-stat"><strong>6 págs.</strong><span>Carrossel Padrão Frutuoso</span></div>
             </div>
-            <p style="font-size:0.86rem;color:var(--champagne);">Destaques recentes: <em>Retrospectiva Frutuoso 2026</em>, <em>Recesso forense e Direito à Saúde</em> e <em>Núcleo Jurídico</em>.</p>
+            <p style="font-size:0.86rem;color:var(--champagne);">Destaques criados: <em>Pensão Alimentícia (7 págs.)</em>, <em>Padrão Frutuoso (6 págs.)</em> e <em>TBT Frutuoso (5 págs.)</em>.</p>
           </div>
           <div class="dual-media">
             <button type="button" class="shot-card" data-deck-idx="2">
-              <span class="shot-label">Página Corporativa</span>
-              <img src="/assets/media/updates/frutuoso-linkedin-home.png" alt="LinkedIn Frutuoso Advocacia estruturado">
+              <span class="shot-label">Pensão · 7 págs</span>
+              <img src="/assets/media/updates/linkedin-pensao.png" alt="Carrossel Pensão Alimentícia LinkedIn">
             </button>
             <button type="button" class="shot-card" data-deck-idx="3">
-              <span class="shot-label">Carrossel Editorial</span>
-              <img src="/assets/media/updates/frutuoso-linkedin-posts.png" alt="Publicações LinkedIn Frutuoso Retrospectiva 2026">
+              <span class="shot-label">Padrão · 6 págs</span>
+              <img src="/assets/media/updates/linkedin-padrao.png" alt="Carrossel Padrão Frutuoso LinkedIn">
+            </button>
+            <button type="button" class="shot-card" data-deck-idx="13">
+              <span class="shot-label">TBT · 5 págs</span>
+              <img src="/assets/media/updates/linkedin-tbt.png" alt="Carrossel TBT Frutuoso LinkedIn">
+            </button>
+            <button type="button" class="shot-card" data-deck-idx="14">
+              <span class="shot-label">Página Corporativa</span>
+              <img src="/assets/media/updates/frutuoso-linkedin-home.png" alt="Página Corporativa LinkedIn Frutuoso">
             </button>
           </div>
         </div>
@@ -492,6 +517,42 @@
             <div class="case-tile-meta"><span class="case-tile-title">Captação em Campo · Entrevistas</span><span class="case-tile-tag">Direção &amp; Áudio</span></div>
             <p class="case-tile-quote">"Bastidores de gravação externa com microfone sem fio para Reels e cobertura institucional."</p>
             <div class="case-tile-action"><span>Produção in loco</span><button type="button" class="deck-btn" data-deck-idx="8">Preview ↗</button></div>
+          </div>
+        </article>
+
+        <article class="case-tile" data-cat="foto">
+          <div class="case-tile-media"><img src="/assets/media/updates/foto-autoral-1.jpg" alt="Palestra no Auditório Frutuoso"></div>
+          <div class="case-tile-body">
+            <div class="case-tile-meta"><span class="case-tile-title">Palestra · Auditório Frutuoso</span><span class="case-tile-tag">Fotografia Autoral</span></div>
+            <p class="case-tile-quote">"Cobertura fotográfica de palestrantes com direção de luz e enquadramento editorial."</p>
+            <div class="case-tile-action"><span>Eventos Corporativos</span><button type="button" class="deck-btn" data-deck-idx="15">Preview ↗</button></div>
+          </div>
+        </article>
+
+        <article class="case-tile" data-cat="foto">
+          <div class="case-tile-media"><img src="/assets/media/updates/foto-autoral-2.jpg" alt="Retrato editorial na plateia"></div>
+          <div class="case-tile-body">
+            <div class="case-tile-meta"><span class="case-tile-title">Retratos em Evento · Plateia</span><span class="case-tile-tag">Fotografia Autoral</span></div>
+            <p class="case-tile-quote">"Olhar documental captando atenção, proximidade e expressões reais durante encontros."</p>
+            <div class="case-tile-action"><span>Cobertura</span><button type="button" class="deck-btn" data-deck-idx="16">Preview ↗</button></div>
+          </div>
+        </article>
+
+        <article class="case-tile" data-cat="foto">
+          <div class="case-tile-media"><img src="/assets/media/updates/foto-autoral-3.jpg" alt="Bastidores de encontro corporativo"></div>
+          <div class="case-tile-body">
+            <div class="case-tile-meta"><span class="case-tile-title">Cultura &amp; Bastidores · Encontro</span><span class="case-tile-tag">Fotografia Autoral</span></div>
+            <p class="case-tile-quote">"Registros espontâneos de diálogo e troca que humanizam a presença digital da marca."</p>
+            <div class="case-tile-action"><span>Cultura Interna</span><button type="button" class="deck-btn" data-deck-idx="17">Preview ↗</button></div>
+          </div>
+        </article>
+
+        <article class="case-tile" data-cat="foto">
+          <div class="case-tile-media"><img src="/assets/media/updates/foto-autoral-4.jpg" alt="Fotografia corporativa em audiência"></div>
+          <div class="case-tile-body">
+            <div class="case-tile-meta"><span class="case-tile-title">Rotina Jurídica · Foco</span><span class="case-tile-tag">Fotografia Autoral</span></div>
+            <p class="case-tile-quote">"Fotografia institucional sem banco de imagens, traduzindo o dia a dia real da equipe."</p>
+            <div class="case-tile-action"><span>Editorial</span><button type="button" class="deck-btn" data-deck-idx="18">Preview ↗</button></div>
           </div>
         </article>
 
@@ -693,9 +754,9 @@
     // Frosted Deck Lightbox com navegação ← / →
     const deckItems = [
       { src: '/assets/media/projeto1-frutuoso-antes.jpg', title: 'Frutuoso Advocacia — Feed Instagram (Antes)' },
-      { src: '/assets/media/updates/frutuoso-feed-2026.jpg', title: 'Frutuoso Advocacia — Novo Feed 2026 (149 mil views)' },
-      { src: '/assets/media/updates/frutuoso-linkedin-home.png', title: 'Frutuoso Advocacia — LinkedIn Corporativo (3,3 mil seguidores)' },
-      { src: '/assets/media/updates/frutuoso-linkedin-posts.png', title: 'Frutuoso Advocacia — LinkedIn Retrospectiva 2026 (13 páginas)' },
+      { src: '/assets/media/updates/frutuoso-feed-2026-v2.jpg', title: 'Frutuoso Advocacia — Novo Feed Direito da Saúde' },
+      { src: '/assets/media/updates/linkedin-pensao.png', title: 'LinkedIn Frutuoso — Pensão Alimentícia (7 páginas)' },
+      { src: '/assets/media/updates/linkedin-padrao.png', title: 'LinkedIn Frutuoso — Padrão Frutuoso (6 páginas)' },
       { src: '/assets/media/updates/auditorio-perfil.png?v=2', title: 'Auditório Frutuoso — Perfil @auditoriofrutuosorecife' },
       { src: '/assets/media/updates/auditorio-post-cadeira.png', title: 'Auditório Frutuoso — "Seu evento merece um lugar à altura"' },
       { src: '/assets/media/updates/auditorio-post-planta3d.png', title: 'Auditório Frutuoso — Planta 3D Interativa' },
@@ -704,7 +765,14 @@
       { src: '/assets/media/updates/auditorio-post-precos.png', title: 'Auditório Frutuoso — Carrossel de Valores & Conversão' },
       { src: '/assets/media/projeto2-lins-cosmetics-grid.jpg', title: 'Projeto 02 — Lins Cosmetics (Grade Instagram)' },
       { src: '/assets/media/projeto3-ceress-outdoor.png', title: 'Projeto 03 — Ceress Idioma × Educandário Paulo Freire' },
-      { src: '/assets/media/projeto4-momentur-brandboard.jpg', title: 'Projeto 04 — Momentur (Direção Visual)' }
+      { src: '/assets/media/projeto4-momentur-brandboard.jpg', title: 'Projeto 04 — Momentur (Direção Visual)' },
+      { src: '/assets/media/updates/linkedin-tbt.png', title: 'LinkedIn Frutuoso — TBT Frutuoso (5 páginas)' },
+      { src: '/assets/media/updates/frutuoso-linkedin-home.png', title: 'LinkedIn Frutuoso — Página Corporativa (3,3 mil seguidores)' },
+      { src: '/assets/media/updates/foto-autoral-1.jpg', title: 'Fotografia Autoral — Palestra no Auditório Frutuoso' },
+      { src: '/assets/media/updates/foto-autoral-2.jpg', title: 'Fotografia Autoral — Retrato Editorial na Plateia' },
+      { src: '/assets/media/updates/foto-autoral-3.jpg', title: 'Fotografia Autoral — Cultura & Bastidores em Evento' },
+      { src: '/assets/media/updates/foto-autoral-4.jpg', title: 'Fotografia Autoral — Rotina Jurídica & Foco' },
+      { src: '/assets/media/updates/claude-auditorio-carrossel.jpg', title: 'Carrossel criado com Claude — Auditório Frutuoso (Agenda Aberta para Janeiro)' }
     ];
     let idx = 0;
     const dlg = document.getElementById('frosted-deck');
